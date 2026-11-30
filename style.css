@@ -1208,6 +1208,10 @@ dd {
   color: #188f88;
 }
 
+#pagetuck {
+  scroll-margin-top: calc(var(--nav-h) + 18px);
+}
+
 .work-card-pdf .work-open {
   color: #d71920;
 }

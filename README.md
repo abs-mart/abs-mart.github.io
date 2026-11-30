@@ -25,7 +25,7 @@ HTML / CSS / 最小限の JavaScript のみで構成し、フレームワーク�
 | 09 | おみやげ配布あみだくじ（抽選） | https://abs-mart.net/amidakuji/ |
 | 10 | SRT to FCPXML Editor（字幕変換） | https://abs-mart.net/srt-to-fcpxml/ |
 | 11 | Media to MP3 Merger（音声結合） | https://abs-mart.net/media-to-mp3-merger/ |
-| 12 | PDF Editor | https://abs-mart.net/pdf-editor/ |
+| 12 | Pagetuck（Mac用PDF編集） | https://abs-mart.net/pagetuck/ |
 | 13 | 飲み会 予算管理 | https://abs-mart.net/BBQ/ |
 
 ## 季節デザイン：Christmas Toyland（2026）
