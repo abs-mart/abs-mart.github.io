@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>スッキリ｜Macの不要なファイルをまとめてお掃除できるMacアプリ｜ABS Mart</title>
-  <meta name="description" content="スッキリは、Mac の不要なファイルを見つけて、まとめてお掃除できる無料の Mac アプリ。容量マップで大きなフォルダも一目でわかります。ターミナルに1行貼るだけでインストールできます。" />
+  <meta name="description" content="スッキリは、Mac の不要なファイルを見つけて、まとめてお掃除できる無料の Mac アプリ。容量マップで大きなフォルダも一目でわかります。ダウンロードしてすぐ使えます。" />
   <link rel="canonical" href="https://abs-mart.net/sukkiri/" />
   <meta name="theme-color" content="#163b39" />
   <meta property="og:title" content="スッキリ｜Macの不要なファイルをまとめてお掃除できるMacアプリ" />
-  <meta property="og:description" content="Mac の不要なファイルを、まとめてお掃除。ターミナルに1行貼るだけでインストールできる無料の Mac アプリ。" />
+  <meta property="og:description" content="Mac の不要なファイルを、まとめてお掃除。ダウンロードしてすぐ使える無料の Mac アプリ。" />
   <meta property="og:image" content="https://abs-mart.net/work_sukkiri_generated.jpg" />
   <meta property="og:image:width" content="1100" />
   <meta property="og:image:height" content="619" />
@@ -142,6 +142,20 @@
       color: #e9fff6; font-family: var(--font-mono); font-size: .92rem; line-height: 1.6;
       overflow-x: auto; white-space: nowrap;
     }
+    .method { margin: 26px 0 12px; color: var(--ink); font-size: 1.1rem; font-weight: 800; }
+    .method:first-of-type { margin-top: 0; }
+    .method-note { margin: -4px 0 12px; color: var(--muted); font-size: .94rem; }
+    .download {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
+      padding: 13px 26px; border-radius: 999px;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-size: 1.02rem; font-weight: 800;
+      box-shadow: 0 8px 18px rgba(16, 43, 64, .18);
+      transition: background .15s;
+    }
+    .download:hover { background: #bf3a12; }
+    .download svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
     .copy {
       flex: none; display: inline-flex; align-items: center; gap: 6px;
       padding: 0 18px; border: 0; cursor: pointer;
@@ -217,6 +231,27 @@
 
     <section aria-labelledby="install-title">
       <h2 id="install-title"><small lang="en">INSTALL</small>インストール方法</h2>
+      <h3 class="method">ダウンロードして入れる（おすすめ）</h3>
+      <a class="download" href="https://apps.abs-mart.net/sukkiri.dmg" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>ダウンロード（DMG）</span>
+      </a>
+      <ol class="steps">
+        <li>
+          <strong>ダウンロードした「sukkiri.dmg」をダブルクリック</strong>
+          <p>ふつうは「ダウンロード」フォルダに入っています。</p>
+        </li>
+        <li>
+          <strong>スッキリ（Sukkiri）のアイコンを「Applications」フォルダへドラッグ</strong>
+          <p>開いた窓の中で、左のアイコンを右のフォルダに重ねるだけです。</p>
+        </li>
+        <li>
+          <strong>「アプリケーション」フォルダからスッキリを開く</strong>
+          <p>はじめて開くときだけ「インターネットからダウンロードされたアプリケーションです。開いてもよろしいですか？」と聞かれるので、「開く」を押します。Mac 全体を調べるために「フルディスクアクセス」の許可が要ります。アプリの案内に沿って、システム設定でスッキリをオンにしてください。</p>
+        </li>
+      </ol>
+      <h3 class="method">ターミナルで入れる</h3>
+      <p class="method-note">1行貼るだけで、ダウンロードから「アプリケーション」フォルダへの移動まで自動でやります。更新も同じ1行でできます。</p>
       <ol class="steps">
         <li>
           <strong>「ターミナル」を開く</strong>
@@ -244,10 +279,10 @@
       <div class="notes">
         <div class="note">
           <h3>更新するとき</h3>
-          <p>新しい版が出たら、同じ1行をもう一度実行するだけ。設定はそのまま残ります。フルディスクアクセスの許可は、もう一度オンにしてください。</p>
+          <p>ダウンロードで入れた場合は、新しい DMG から同じようにドラッグして「置き換える」を選びます（アプリは終了しておきます）。ターミナルで入れた場合は、同じ1行をもう一度実行するだけ。設定はそのまま残ります。フルディスクアクセスの許可は、もう一度オンにしてください。</p>
         </div>
         <div class="note">
-          <h3>パスワードを聞かれたら</h3>
+          <h3>ターミナルでパスワードを聞かれたら</h3>
           <p>Mac にログインするときのパスワードを入れて <kbd>return</kbd>。入力中は文字が表示されませんが、そのままで大丈夫です。</p>
         </div>
         <div class="note">
