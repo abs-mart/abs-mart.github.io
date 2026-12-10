@@ -317,3 +317,14 @@ body { background: var(--paper); background-image: none; }
 }
 @media (max-width: 760px) { .holiday-marquee { gap: clamp(12px, 3.6vw, 22px); } }
 @media (max-width: 380px) { .holiday-marquee span:nth-child(1), .holiday-marquee span:nth-child(7) { display: none; } }
+
+/* 761〜1279px: 絵の枠が縦長になり、正方形の絵の左右（髪・肩・帽子のポンポン）が切れていた → 枠の中に全体を収め、下（雪の側）にそろえる */
+@media (min-width: 761px) and (max-width: 1279px) {
+  .santa-art { container-type: size; }
+  .santa-art img { object-fit: contain; object-position: 50% 100%; }
+  /* 絵の上端（枠の高さ − 枠の幅）に合わせて、丸・吹き出し・星も一緒に下げる */
+  .art-orbit { top: calc(max(0px, 100cqh - 100cqw) + 10cqw); }
+  .santa-bubble { top: calc(max(0px, 100cqh - 100cqw) + 16px); }
+  .art-star-one { top: max(0px, 100cqh - 100cqw); }
+  .art-star-two { top: calc(max(0px, 100cqh - 100cqw) + 56cqw); }
+}
