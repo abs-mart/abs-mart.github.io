@@ -318,13 +318,19 @@ body { background: var(--paper); background-image: none; }
 @media (max-width: 760px) { .holiday-marquee { gap: clamp(12px, 3.6vw, 22px); } }
 @media (max-width: 380px) { .holiday-marquee span:nth-child(1), .holiday-marquee span:nth-child(7) { display: none; } }
 
-/* 761〜1279px: 絵の枠が縦長になり、正方形の絵の左右（髪・肩・帽子のポンポン）が切れていた → 枠の中に全体を収め、下（雪の側）にそろえる */
+/* 761〜1279px: 絵の枠が縦長になり、正方形の絵の左右（髪・肩・帽子のポンポン）が切れていた。
+   大きさは枠の高さのまま、絵を右端にそろえて左（文字の側）へはみ出させる。絵の左側は透明なので、840px 以上なら文字にかからない */
 @media (min-width: 761px) and (max-width: 1279px) {
-  .santa-art { container-type: size; }
-  .santa-art img { object-fit: contain; object-position: 50% 100%; }
-  /* 絵の上端（枠の高さ − 枠の幅）に合わせて、丸・吹き出し・星も一緒に下げる */
-  .art-orbit { top: calc(max(0px, 100cqh - 100cqw) + 10cqw); }
-  .santa-bubble { top: calc(max(0px, 100cqh - 100cqw) + 16px); }
-  .art-star-one { top: max(0px, 100cqh - 100cqw); }
-  .art-star-two { top: calc(max(0px, 100cqh - 100cqw) + 56cqw); }
+  .santa-art { overflow: visible; container-type: size; }
+  .santa-art img { inset: auto 0 0 auto; width: auto; max-width: none; height: 100%; aspect-ratio: 1; object-fit: contain; object-position: 50% 100%; }
+}
+/* 761〜839px: 同じ大きさだとピースの手が文字にかかるので、かからない分だけ縮める（文字との間を16px以上残す。768px で約8.6割、820px で約9.5割、834px で約9.7割）。
+   絵は下（雪の側）にそろえ、丸・吹き出し・星も絵の上端に合わせて下げる */
+@media (min-width: 761px) and (max-width: 839px) {
+  .santa-art > * { --art: min(100cqh, calc(107vw - 322px)); --art-top: calc(100cqh - var(--art)); }
+  .santa-art img { height: var(--art); }
+  .art-orbit { top: calc(var(--art-top) + var(--art) * .1); }
+  .santa-bubble { top: calc(var(--art-top) + 16px); }
+  .art-star-one { top: var(--art-top); }
+  .art-star-two { top: calc(var(--art-top) + var(--art) * .56); }
 }
