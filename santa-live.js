@@ -10,7 +10,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const saveData = navigator.connection?.saveData;
 
 const SIZE = 1254;                                   // picture size the rig was made for
-const EYES_URL = "santa_live_eyes.webp?v=1";         // top: half-closed eyes / bottom: closed eyes
+const EYES_URL = "santa_live_eyes.webp?v=2";         // top: half-closed eyes / bottom: closed eyes
 const EYES = [523, 313, 338, 193];                   // x, y, w, h of the eye frames in the picture
 
 if (art && img && !reduceMotion.matches && !saveData) {
@@ -88,7 +88,9 @@ async function init() {
   const canvas = document.createElement("canvas");
   canvas.className = "santa-live";
   canvas.setAttribute("aria-hidden", "true");
-  const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  const opts = { alpha: true, premultipliedAlpha: true, antialias: false };
+  const gl2 = canvas.getContext("webgl2", opts);
+  const gl = gl2 || canvas.getContext("webgl", opts);
   if (!gl) return;
 
   const shader = (type, src) => {
@@ -125,29 +127,22 @@ async function init() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (gl2) gl.generateMipmap(gl.TEXTURE_2D);
   };
 
-  // Shrink the picture and the eye frames to the size they are shown at before
-  // uploading, the way the browser draws the <img>; scaling them on the GPU
-  // without mipmaps makes thin lines shimmer.
-  let shown = 0;
-  const scaled = (source, w, h) => {
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    const g = c.getContext("2d");
-    g.imageSmoothingQuality = "high";
-    g.drawImage(source, 0, 0, w, h);
-    return c;
+  // The pictures go up as they are (shrinking them first in a 2D canvas drew
+  // them at the wrong size in iPhone browsers). When they are shown much
+  // smaller than they are, mipmaps keep thin lines from shimmering.
+  texture(0, pic, true);
+  texture(1, eyesImg, true);
+  const filter = (unit, ratio) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl2 && ratio < 0.7 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
   };
   const upload = (px) => {
-    const size = Math.max(64, Math.min(pic.naturalWidth, Math.round(px)));
-    if (Math.abs(size - shown) < 2) return;
-    shown = size;
-    texture(0, size === pic.naturalWidth ? pic : scaled(pic, size, size), true);
-    const k = size / SIZE;
-    const ew = Math.max(8, Math.round(EYES[2] * k)), eh = Math.max(8, Math.round(EYES[3] * k));
-    texture(1, scaled(eyesImg, ew, eh * 2), true);
+    filter(0, px / pic.naturalWidth);
+    filter(1, px / SIZE);
   };
 
   const u = (name) => gl.getUniformLocation(prog, name);
@@ -168,7 +163,7 @@ async function init() {
     canvas.style.top = `${r.top - base.top - art.clientTop}px`;
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     const cs = getComputedStyle(img);
     const fit = cs.objectFit === "cover" ? Math.max(w, h) : Math.min(w, h);
     const [px, py] = cs.objectPosition.split(" ").map((v) => parseFloat(v) / 100);
