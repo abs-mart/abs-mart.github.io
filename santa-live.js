@@ -1,8 +1,7 @@
-// Christmas hero: gentle Live2D-style motion for the Santa picture.
-// One picture is warped by soft per-part weights (head, peace hand, hair
-// tips, hat tail, earrings) and the eyes blink with two painted eye frames.
-// The plain <img> stays as the LCP image and the fallback; the canvas only
-// replaces it once its first frame is drawn.
+// Christmas hero: the Santa picture blinks and sways a little.
+// The whole picture turns slightly as one piece (never bent), and the eyes
+// blink with two painted eye frames. The plain <img> stays as the LCP image
+// and the fallback; the canvas only replaces it once its first frame is drawn.
 
 const art = document.querySelector(".santa-art");
 const img = art?.querySelector("img");
@@ -11,7 +10,6 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const saveData = navigator.connection?.saveData;
 
 const SIZE = 1254;                                   // picture size the rig was made for
-const WEIGHTS_URL = "santa_live_weights.png?v=1";    // left: head, hand, hair / right: hat tail, earrings
 const EYES_URL = "santa_live_eyes.webp?v=1";         // top: half-closed eyes / bottom: closed eyes
 const EYES = [523, 313, 338, 193];                   // x, y, w, h of the eye frames in the picture
 
@@ -36,11 +34,9 @@ void main() {
 const frag = `
 precision highp float;
 uniform sampler2D uImage;
-uniform sampler2D uWeights;
 uniform sampler2D uEyes;
 uniform vec4 uFit;      // box uv -> picture uv: scale.xy, offset.xy
-uniform vec4 uAngle;    // head, hand, hat tail, breath (px)
-uniform vec4 uMore;     // left earring, right earring, hair phase, hair amplitude (px)
+uniform float uAngle;   // sway of the whole picture around the bottom middle
 uniform vec2 uBlink;    // half-closed amount, closed amount
 uniform vec4 uEyeRect;
 varying vec2 vUv;
@@ -64,19 +60,7 @@ void main() {
   if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) { gl_FragColor = vec4(0.0); return; }
   vec2 p = uv * N;
 
-  vec2 wu = clamp(uv, 0.002, 0.998) * 0.5;
-  vec3 wa = texture2D(uWeights, wu).rgb;               // head, hand, hair
-  vec3 wb = texture2D(uWeights, wu + vec2(0.5, 0.0)).rgb; // hat tail, left earring, right earring
-
-  vec2 d = wa.r * turn(p, vec2(650.0, 640.0), uAngle.x)
-         + wa.g * turn(p, vec2(345.0, 655.0), uAngle.y)
-         + wb.r * turn(p, vec2(905.0, 215.0), uAngle.z)
-         + wb.g * turn(p, vec2(490.0, 432.0), uMore.x)
-         + wb.b * turn(p, vec2(765.0, 517.0), uMore.y);
-  d.x += wa.b * uMore.w * sin(uMore.z - (p.y - 560.0) / 230.0);
-  d.y -= uAngle.w * smoothstep(N, 760.0, p.y);
-
-  vec2 src = p - d;
+  vec2 src = p - turn(p, vec2(N * 0.5, N), uAngle);
   vec4 c = texture2D(uImage, src / N);
   vec4 h = eyes(src, 0.0) * uBlink.x;
   c = c * (1.0 - h.a) + h;
@@ -99,7 +83,7 @@ async function init() {
   if (!img.complete || !img.naturalWidth) await new Promise((r) => img.addEventListener("load", r, { once: true }));
   // A fresh copy of the picture the <img> chose (already cached): with srcset,
   // the <img>'s own natural size is divided by the screen density.
-  const [pic, weights, eyesImg] = await Promise.all([loadImage(img.currentSrc || img.src), loadImage(WEIGHTS_URL), loadImage(EYES_URL)]);
+  const [pic, eyesImg] = await Promise.all([loadImage(img.currentSrc || img.src), loadImage(EYES_URL)]);
 
   const canvas = document.createElement("canvas");
   canvas.className = "santa-live";
@@ -142,7 +126,6 @@ async function init() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   };
-  texture(1, weights, false);
 
   // Shrink the picture and the eye frames to the size they are shown at before
   // uploading, the way the browser draws the <img>; scaling them on the GPU
@@ -164,15 +147,14 @@ async function init() {
     texture(0, size === pic.naturalWidth ? pic : scaled(pic, size, size), true);
     const k = size / SIZE;
     const ew = Math.max(8, Math.round(EYES[2] * k)), eh = Math.max(8, Math.round(EYES[3] * k));
-    texture(2, scaled(eyesImg, ew, eh * 2), true);
+    texture(1, scaled(eyesImg, ew, eh * 2), true);
   };
 
   const u = (name) => gl.getUniformLocation(prog, name);
   gl.uniform1i(u("uImage"), 0);
-  gl.uniform1i(u("uWeights"), 1);
-  gl.uniform1i(u("uEyes"), 2);
+  gl.uniform1i(u("uEyes"), 1);
   gl.uniform4f(u("uEyeRect"), ...EYES);
-  const uFit = u("uFit"), uAngle = u("uAngle"), uMore = u("uMore"), uBlink = u("uBlink");
+  const uFit = u("uFit"), uAngle = u("uAngle"), uBlink = u("uBlink");
 
   // Lay the canvas exactly over the <img>, following its object-fit / object-position.
   const layout = () => {
@@ -219,21 +201,7 @@ async function init() {
   let lastT = 0;
   function draw(t, blink = 0) {
     const s = t / 1000;
-    if (t === 0) {
-      gl.uniform4f(uAngle, 0, 0, 0, 0);
-      gl.uniform4f(uMore, 0, 0, 0, 0);
-    } else {
-      gl.uniform4f(uAngle,
-        (1.0 * wave(s, 5.2) + 0.3 * wave(s, 2.9, 1.1)) * DEG,
-        (2.0 * wave(s, 2.4, 0.6)) * DEG,
-        (3.0 * wave(s, 3.0, -0.8) + 0.8 * wave(s, 5.2, -0.6)) * DEG,
-        2.5 * (0.5 - 0.5 * Math.cos((s / 3.6) * Math.PI * 2)));
-      gl.uniform4f(uMore,
-        6 * wave(s, 1.7, 0.4) * DEG,
-        6 * wave(s, 1.9, 2.0) * DEG,
-        (s / 3.2) * Math.PI * 2,
-        4.5);
-    }
+    gl.uniform1f(uAngle, t === 0 ? 0 : 0.5 * DEG * wave(s, 5.0));
     gl.uniform2f(uBlink, Math.min(1, blink * 2), Math.max(0, blink * 2 - 1));
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
