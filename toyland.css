@@ -334,3 +334,7 @@ body { background: var(--paper); background-image: none; }
   .art-star-one { top: var(--art-top); }
   .art-star-two { top: calc(var(--art-top) + var(--art) * .56); }
 }
+
+/* ぐろちゃんを動かす絵（santa-live.js）。<img> と同じ位置・大きさに重ね、描けたら <img> を隠す */
+.santa-live { position: absolute; z-index: 2; pointer-events: none; }
+.santa-art.is-live img { visibility: hidden; }
