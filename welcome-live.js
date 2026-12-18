@@ -137,41 +137,29 @@ function smooth(a,b,t) {
   return x*x*(3-2*x);
 }
 
-// Key the lips and corners in the tilted coordinate system of the smile.
-// The upper lip leads, then the jaw follows. Preserve the original ink and highlights.
+// One smile per wave. Lift the corners toward the cheeks and keep the
+// shape of the teeth and the tilt of the original mouth throughout.
 function smileFrames(image) {
-  const x=524, y=438, w=177, h=124;
+  const x=511, y=425, w=203, h=139;
   const src=layer(w,h);
   src.drawImage(image,-x,-y);
   const pixels=src.getImageData(0,0,w,h).data;
   const frames=[];
   const c=Math.cos(.28), s=Math.sin(.28);
-  const pulse=(a,b,end,t)=>smooth(a,b,t)-smooth(b,end,t);
-  const step=25;
-  for(let t=0;t<=1700;t+=step) {
-    const upper=5*pulse(65,250,445,t)-2*pulse(270,445,620,t)
-      +8*pulse(475,685,990,t)+3*pulse(975,1190,1530,t);
-    const jaw=9*pulse(105,290,520,t)+15*pulse(515,735,1080,t)
-      +6*pulse(1030,1275,1670,t);
-    const round=.07*pulse(90,275,465,t)+.15*pulse(515,775,1190,t)
-      +.055*pulse(1160,1330,1670,t);
-    if(!upper && !jaw && !round) { frames.push(null); continue; }
+  const steps=32;
+  for(let n=1;n<=steps;n++) {
     const frame=layer(w,h);
     const cel=frame.createImageData(w,h);
     for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
       const dx=i+x-612, dy=j+y-477;
       const u=c*dx-s*dy, v=s*dx+c*dy;
-      const edge=Math.min(smooth(0,12,i),smooth(0,12,w-1-i),
-        smooth(0,10,j),smooth(0,10,h-1-j));
       const side=Math.abs(u);
-      const corner=round*edge*(1-smooth(55,81,side))*smooth(-19,2,v)*(1-smooth(53,78,v));
-      const du=u*corner/(1-corner);
-      const width=Math.abs(u+du);
-      const top=upper*(1-.55*smooth(10,71,width));
-      const bottom=jaw*Math.max(0,1-(width/68)**2);
-      // Keep the lip outlines at full thickness while closing the space between them.
-      const lift=top-(bottom+top)*Math.min(1,Math.max(0,(v-top-8)/(44-bottom-top)));
-      const dv=-edge*lift*smooth(-18,0,v)*(1-smooth(52,81,v))*(1-smooth(62,80,width));
+      const corner=smooth(13,61,side);
+      const cheek=(1-smooth(66,94,side))*smooth(-28,-6,v)*(1-smooth(4,56,v));
+      const center=(1-smooth(42,72,side))*smooth(-14,0,v)*(1-smooth(60,81,v));
+      const amount=n/steps;
+      const du=-amount*(u/62)*4.2*cheek;
+      const dv=amount*(corner*cheek*(u<0?7:6)+center*(2.2-4.8*smooth(12,56,v)));
       const tx=Math.min(w-1.001,Math.max(0,i+du*c+dv*s));
       const ty=Math.min(h-1.001,Math.max(0,j-du*s+dv*c));
       const a=Math.floor(tx), b=Math.floor(ty), f=tx-a, g=ty-b;
@@ -186,7 +174,8 @@ function smileFrames(image) {
     frames.push(frame.canvas);
   }
   return (ctx,t)=>{
-    const frame=frames[Math.round(t/step)];
+    const expression=smooth(60,635,t)-smooth(860,1980,t);
+    const frame=frames[Math.round(expression*steps)-1];
     if(frame) ctx.drawImage(frame,x,y);
   };
 }
