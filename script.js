@@ -56,7 +56,7 @@ if (holidayHero && holidayToggle) {
     holidayToggle.setAttribute('aria-pressed', String(holidayPaused));
     holidayToggle.innerHTML = holidayPaused
       ? '<span aria-hidden="true">▶</span> 動かす'
-      : '<span aria-hidden="true">Ⅱ</span> 雪・動きを止める';
+      : '<span aria-hidden="true">Ⅱ</span> ' + (document.documentElement.dataset.edition === 'regular' ? '動きを止める' : '雪・動きを止める');
     window.dispatchEvent(new Event('holiday-motion-change'));
   };
   holidayToggle.addEventListener('click', () => {

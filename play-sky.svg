@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 290">
+ <defs>
+  <path id="puff" d="M0 80Q-3 43 43 43Q55 7 96 29C125-25 202-1 198 47Q242 36 252 80Z"/>
+  <path id="spark" d="M0-19Q3-4 16 0Q3 3 0 19Q-3 4-16 0Q-3-4 0-19" fill="#fff"/>
+  <pattern id="panes" width="14" height="19" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="6" height="9" rx="1" fill="#fff" opacity=".58"/></pattern>
+ </defs>
+ <g fill="#fff" opacity=".93"><use href="#puff" x="302" y="65"/><use href="#puff" transform="translate(729 100) scale(1.2)"/><use href="#puff" transform="translate(28 114) scale(.84)"/></g>
+ <g fill="#fff" opacity=".82"><use href="#spark" x="65" y="52"/><use href="#spark" x="270" y="106"/><use href="#spark" x="505" y="25"/><use href="#spark" x="955" y="47"/></g>
+ <defs><path id="city" d="M0 290V212H66V141H122V182H168V116H230V174H322V194H397V135H449V177H503V117H567V168H666V129H746V178H818V116H887V162H916V201H964V144H1032V212H1070V290Z" /></defs><use href="#city" fill="#6cc4fa"/>
+ <use href="#city" style="fill:url(#panes)"/>
+ <path d="M0 217Q65 158 148 216Q227 155 318 207Q420 129 535 224Q642 154 780 200Q882 148 970 211Q1010 189 1070 217V290H0Z" fill="#cfedff"/>
+ <g fill="#fff"><use href="#puff" x="102" y="201"/><use href="#puff" x="491" y="190"/><use href="#puff" x="800" y="207"/></g>
+</svg>

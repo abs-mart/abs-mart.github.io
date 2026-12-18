@@ -149,9 +149,9 @@ body { background: var(--paper); background-image: none; }
 .points-grid { gap: 22px; }
 .point-card, .point-card:nth-child(n), .js .point-card:nth-child(n)[data-reveal].is-revealed { padding: 25px; border: 2px solid #fff; border-radius: 20px; background: #fffdf5; box-shadow: 5px 6px 0 #a3203d; transform: none; }
 .point-card:hover, .js .point-card[data-reveal].is-revealed:hover { transform: translateY(-3px); box-shadow: 5px 9px 0 #a3203d; }
-.point-card::after { content: "🎍"; font-size: 25px; }
+.point-card::after { content: "🎄"; font-size: 25px; }
 .point-card:nth-child(2)::after { content: "❄"; color: #31847e; }
-.point-card:nth-child(3)::after { content: "🧧"; font-size: 25px; }
+.point-card:nth-child(3)::after { content: "🎁"; font-size: 25px; }
 .point-icon, .point-card:nth-child(n) .point-icon { width: 49px; height: 49px; background: #e6f5e9; color: #008166; border: 2px solid #a7d0b5; box-shadow: 2px 3px 0 #a7d0b5; }
 .point-icon svg { width: 25px; height: 25px; }
 .point-no { margin-top: 15px; color: #d72f4a; font: 700 11px var(--font-display); }
@@ -338,94 +338,3 @@ body { background: var(--paper); background-image: none; }
 /* ぐろちゃんを動かす絵（santa-live.js）。<img> と同じ位置・大きさに重ね、描けたら <img> を隠す */
 .santa-live { position: absolute; z-index: 2; pointer-events: none; }
 .santa-art.is-live img { visibility: hidden; }
-
-/* New Year morning. Keep the artwork and the interactive plaza in their own layers. */
-#hero, html.splash-on .splash {
-  background-color: #ffdc7e;
-  background-image:
-    radial-gradient(ellipse 46% 42% at 28% 36%, #fffbee 8%, #fff5d3e8 47%, transparent 100%),
-    repeating-conic-gradient(from 2deg at 71% 61%, #fffdf663 0 7deg, transparent 7deg 15deg),
-    linear-gradient(#ffae41 7%, #ffdd75 35%, #fff2b5 67%, #ffb34d 86%);
-}
-#navbar, #navbar.is-scrolled { background: linear-gradient(105deg,#aa0f28,#d9202c 58%,#b0112b); box-shadow: 0 3px #fcc04a, 0 5px #fff4cf; }
-#navbar :is(.logo-sub,.nav-season) { color: #fff3be; }
-#navbar .nav-link { color: #a41327; background: #fff8e2; border-color: #ffd06e; }
-#navbar .nav-link svg { stroke: currentColor; }
-#navbar .nav-link:hover { background: #ffde89; }
-#footer { background: #301b38; }
-#hero .string-lights { display: none; }
-#hero .winter-stars {
-  --trim: clamp(150px,20vw,344px);
-  top: var(--nav-h); opacity: 1; pointer-events: none;
-  background: url(fuji.svg?v=2) no-repeat calc(50% - 275px) calc(100% - 83px) / min(65vw,737px) auto;
-}
-.winter-stars::before,.winter-stars::after,.splash-stage::before,.splash-stage::after {
-  content: ""; position:absolute; top:0; width:var(--trim,23vw); aspect-ratio:360/520;
-  background: url(ume.svg) top left / contain no-repeat;
-}
-.winter-stars::before,.splash-stage::before { left:0; }
-.winter-stars::after,.splash-stage::after { right:0; transform: scaleX(-1); }
-#hero .art-orbit {
-  top: 4%; left: 1%; width: 98%;
-  border: 4px solid #fff8cf;
-  background: linear-gradient(#ff3a2b, #ff6751 45%, #ffbc5a);
-  box-shadow: inset 0 0 32px #fe591c;
-}
-.art-orbit::before { border: 2px solid #fff2bb99; }
-#hero .hero-copy :is(.eyebrow,.hero-tagline,.hero-lead,.hero-smallprint) { color: #611d1d; text-shadow: 0 1px 2px #fff8da; }
-#hero :is(.eyebrow,.hero-smallprint) span { color: #d99000; }
-.merry-word { color: #ffbb1e; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; text-shadow: 0 5px #e36308, 2px 7px #ab2918; }
-.christmas-word { color: #ed203a; -webkit-text-stroke-color:#fff; text-shadow: 0 6px #ad1028, 2px 9px #861536; }
-#hero .hero-title { white-space: nowrap; }
-#hero .hero-tagline strong { color: #b8132b; }
-#hero .hero-snow { z-index: -1; }
-#hero .hero-snow span { background-image: url(kimpaku.svg); background-size: 340px 260px; }
-#hero .hero-snow span:nth-child(2) { background-position: 168px 102px; }
-#hero .hero-snow span:nth-child(3) { display:none; }
-@media (min-width:761px) and (max-width:1260px) {
-  #hero .winter-stars { --trim: 13vw; background-position: left -60px bottom 108px; background-size: 58vw auto; }
-  .winter-stars::before { left: -2.5vw; width: 10vw; }
-}
-@media (min-width:1261px) and (max-width:1499px) { .winter-stars::before { left:-2vw; } }
-@media (max-width:760px) {
-  #hero {
-    background-image:
-      radial-gradient(ellipse 66% 30% at 50% 26%, #fffdf1 16%, #fff5ceef 57%, transparent),
-      repeating-conic-gradient(from 2deg at 50% 62%, #fffdf66b 0 7deg, transparent 7deg 15deg),
-      linear-gradient(#ffb84d 9%,#ffe08e 37%, #ffcb5d 54%, #fff4c4 77%);
-  }
-  #hero .winter-stars { --trim: min(31vw,180px); background-position: right -61px top 322px; background-size: 260px auto; }
-  .winter-stars::before { left:-1vw; }
-  #hero .hero-copy .eyebrow { font-size:clamp(9px,2.5vw,12px); }
-  #hero .hero-smallprint { text-shadow: 0 1px 3px white; }
-  .merry-word { -webkit-text-stroke-width:3px; }
-}
-#hero .santa-bubble { left: 4%; right: auto; transform: rotate(-7deg); border-radius: 50% 50% 6px 50%; box-shadow: 3px 4px #b42540; }
-.splash-on .splash .splash-stage {
-  background: url(dawn.svg?v=2) center 28% / min(95vw, 79vh) auto no-repeat;
-  animation: first-light 1.5s ease-out both;
-}
-@keyframes first-light { from { opacity: 0; translate: 0 6vh; } }
-@media (prefers-reduced-motion: reduce) { .splash-on .splash .splash-stage { animation: none; } }
-@media (min-width: 761px) and (max-width: 839px) {
-  #hero .art-orbit { top: var(--art-top); }
-  #hero .santa-bubble { top: 4%; left: 14%; }
-}
-@media (min-width: 840px) and (max-width: 999px) {
-  #hero .santa-bubble { left: 6%; top: 0; }
-}
-
-html.splash-on .splash { background: repeating-conic-gradient(at 50% 43%,#ffed9c66 0 7deg, transparent 7deg 15deg),linear-gradient(#ffcf5b,#fff2bb 40%,#ff8a41 68%,#bd102e 90%); }
-.splash .splash-brand p { color: #fff6ce; }
-.splash .splash-skip { color: #fff; background:#ae102a; }
-
-@media (min-width:453px) and (max-width:760px) {
-  #hero .winter-stars { background-position: right -60px top 358px; background-size: 320px auto; }
-}
-@media (max-width:380px) {
-  #hero .winter-stars { background-position: right -56px top 307px; background-size: 226px auto; }
-}
-#hero .hero-snow { mask-image: linear-gradient(90deg,#000,transparent 10% 42%,#000 52%); }
-@media (max-width:760px) {
-  #hero .hero-snow { mask-image: linear-gradient(90deg,#000,transparent 16% 84%,#000); }
-}

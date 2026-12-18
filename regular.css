@@ -1,0 +1,61 @@
+/* Everyday edition: blue sky, candy colours and a floating toy arcade. */
+#navbar, #navbar.is-scrolled, #footer { background:#173596; box-shadow:0 3px #4cb7ff; }
+.nav-season,.logo-sub { color:#d2faff; }
+#navbar .nav-link { background:#fff; color:#183798; border-color:white; box-shadow:0 3px #779aff; }
+#hero, html.splash-on .splash {
+  background: radial-gradient(ellipse 58% 57% at 23% 41%, #efffff 9%, transparent 100%),
+    linear-gradient(#48b7ff 0%,#8bebff 64%,#d9f9ff);
+}
+#hero .string-lights, #hero .hero-snow { display:none; }
+#hero .winter-stars { opacity:1; background:
+  url(play-sky.svg) repeat-x center bottom 100px / 1070px 290px,
+  radial-gradient(#fff7 1.5px,transparent 1.8px) center / 20px 20px; }
+#hero .hero-copy :is(.hero-tagline,.hero-lead,.eyebrow,.hero-smallprint) { color:#143276;text-shadow:none; }
+#hero .hero-tagline strong { color:#a00a58; }
+#hero .hero-copy :is(.eyebrow,.hero-smallprint) span { color:#ed3f82; }
+#hero .hero-copy .btn { background:#e32068; box-shadow:0 5px #9e1554,0 9px 15px #297fc43b; }
+#hero .hero-copy .btn:hover { background:#bf104b; }
+#hero .hero-title { font-size:clamp(62px,7.4vw,98px);line-height:.96;letter-spacing:-.04em; }
+.merry-word { color:#2050c3;font-size:.61em;-webkit-text-stroke:6px white;paint-order:stroke fill;text-shadow:0 5px #122b86,2px 8px #122b86; }
+.christmas-word { color:#ff3679; -webkit-text-stroke:9px white; text-shadow:0 7px #b71659,3px 11px #7b1454; }
+#hero .art-orbit { top:4%;left:2%;width:96%;background:linear-gradient(145deg,#ffef7b,#ffc546 72%);border:4px solid white; }
+.art-orbit::before { border:2px dashed #ffffffcf; }
+#hero .santa-bubble { color:#ac1652;background:white;box-shadow:3px 5px #ee3a85; }
+.art-star { color:#ff408c; }
+#hero .santa-art img { transform-origin:50% 100%; }
+@media(prefers-reduced-motion:no-preference) {
+  #hero.holiday-running .santa-art img { animation:welcome-sway 5s ease-in-out infinite; }
+}
+@keyframes welcome-sway { 0%,100% { transform:rotate(-.45deg); } 50% { transform:rotate(.45deg); } }
+.christmas-world::before { background:#e3f6ff;top:55%; }
+.world-message,.motion-toggle { color:#173784; }
+.holiday-marquee { background:#1844b2; border-color:#fff; }
+#works { background-color:#f3fcff; background-image:radial-gradient(#bbdcff 1px,transparent 1px); }
+#works .section-title, #works .work-group-title { color:#13357d; }
+#works .eyebrow { color:#b5185e; }
+.point-card::after { content:"🎮"; }
+.point-card:nth-child(2)::after { content:"✦";color:#2355cc; }
+.point-card:nth-child(3)::after { content:"🚀"; }
+.splash-on .splash .splash-stage { background:url(play-sky.svg) center bottom / auto 50% repeat-x; }
+.splash-on .splash .splash-brand { bottom:44%; padding:20px 40px; background:#173596; border:4px solid white; border-radius:32px; box-shadow:0 9px #ff3888; }
+html.splash-on .splash .splash-skip { background:#173596;color:white;opacity:1; }
+@media (min-width:761px) and (max-width:1040px) {
+  #hero .santa-art img { height:min(100%,calc(96vw - 302px)); }
+  #hero .art-orbit { top:max(5%,calc(105cqh - 96vw + 302px)); }
+  #hero .santa-bubble { right:2%;top:max(5%,calc(102cqh - 96vw + 302px)); }
+  #hero .art-star-one { top:max(5%,calc(100cqh - 96vw + 302px)); }
+  .hero-copy .hero-lead { max-width:88%; }
+}
+@media(max-width:760px) {
+  #hero { padding-top:calc(var(--nav-h) + 22px); background:linear-gradient(#8fe4ff,#e6fcff 33%,#84dfff 68%,#d3f6ff); }
+  #hero .hero-title { font-size:clamp(54px,15vw,74px); }
+  #hero .merry-word { -webkit-text-stroke-width:4px; }
+  #hero .christmas-word { -webkit-text-stroke-width:6px; }
+  #hero .winter-stars { background-size:790px 220px,16px 16px; }
+  .splash-on .splash .splash-brand { padding:12px; }
+  .holiday-marquee span:nth-child(1),.holiday-marquee span:nth-child(7) { display:none; }
+}
+
+.toy-target {position:absolute;top:12%;height:72%;transform:translateX(-50%);background:transparent;border:0;border-radius:24px;cursor:pointer;touch-action:pan-y;}
+.toy-target:focus-visible {outline:3px solid #173596;}
+.world-stage canvas {cursor:default;}
