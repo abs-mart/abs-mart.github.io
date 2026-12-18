@@ -24,8 +24,8 @@ function rig(image) {
     'M20 340 H248 L284 519 L300 556 L319 575 Q331 566 343 540 '+
     'Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 '+
     'C335 630 342 650 310 690 L308 703 Q330 722 323 749 '+
-    'L317 780 Q313 813 286 822 C274 878 281 969 264 987 '+
-    'Q211 1022 185 1001 Q126 973 144 916 L175 851 L193 800 '+
+    'L317 780 Q313 813 286 822 C274 878 281 969 264 982 '+
+    'Q235 1004 208 1008 Q127 980 144 916 L167 861 L175 800 '+
     'L175 774 L176 695 L148 650 L20 618Z');
   arm.save();
   arm.clip(outline);
@@ -35,6 +35,7 @@ function rig(image) {
   arm.strokeStyle='#642134';
   arm.stroke(new Path2D('M304 563 L319 575 Q331 566 343 540 Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 C335 630 342 650 310 690 L307 703'));
   body.save();
+  body.clip(new Path2D('M0 325 H470 V906 L277 917 Q312 959 264 982 Q235 1002 208 1008 Q159 995 140 945 L0 916Z'));
   body.clip(outline);
   body.clearRect(0,0,412,1020);
   body.restore();
@@ -61,28 +62,44 @@ function rig(image) {
   strands.globalCompositeOperation='source-in';
   strands.drawImage(image,0,0,size,size);
   body.drawImage(strands.canvas,0,0);
-  fill(body,'M359 579 Q378 571 399 578 Q379 577 365 604 L341 637Z','#fff4fd');
-  // The inside of the cuff and back of the sleeve are revealed on the upswing.
-  const cloth=body.createLinearGradient(165,815,325,853);
-  cloth.addColorStop(0,'#86678b');
-  cloth.addColorStop(.48,'#dacbe6');
-  cloth.addColorStop(1,'#fff3f9');
-  fill(body,'M167 870 Q199 735 286 624 L328 626 L338 702 Q304 774 290 858 L270 912 L147 940Z',cloth);
-  fill(body,'M165 870 Q188 772 241 698 Q188 781 169 870Z','#492341');
-  fill(body,'M199 848 Q243 790 306 764 Q243 806 199 848Z','#fdf1fa');
-  fill(body,'M131 931 Q151 846 206 858 Q276 861 291 957 Q259 996 209 1007 Q134 991 131 931Z','#695074');
-  fill(body,'M139 928 Q168 864 216 884 Q268 886 285 966 Q191 1050 139 928Z','#352037');
-  fill(body,'M165 868 Q198 827 261 850 Q220 837 190 870 L151 906Z','#c9b3d7');
-  fill(body,'M132 931 Q133 861 206 859 Q155 863 132 931Z','#391c38');
-  fill(body,'M265 863 Q303 899 304 961 L274 979 Q304 943 265 863Z','#f7edff');
-  fill(body,'M266 866 Q302 901 296 951 L276 973 Q304 926 266 866Z','#b59cc0');
+  fill(body,'M354 586 Q371 574 395 576 Q378 578 363 607 L341 637Z','#fff4fd');
+  // Restore only the narrow strip of fabric hidden by the raised forearm.
+  // Keep the original cuff in the body layer, including all of its folds.
+  const cloth=body.createLinearGradient(180,830,309,860);
+  cloth.addColorStop(0,'#94779a');
+  cloth.addColorStop(.42,'#d5c4e1');
+  cloth.addColorStop(1,'#ecdeea');
+  fill(body,'M166 869 Q193 781 279 669 L315 660 L320 772 Q292 826 282 905 L157 908Z',cloth);
+  fill(body,'M166 869 Q193 781 256 698 Q197 783 169 869Z','#4f304c');
+  fill(body,'M185 858 Q206 807 257 786 Q205 828 185 858Z','#c4b0d2');
+  fill(body,'M260 825 Q282 824 303 799 Q281 831 260 825Z','#b9a4c4');
+
+  // The opening is fixed in shirt coordinates. The arm extends below its
+  // front edge, so the rotating cut never appears on top of the fabric.
+  const opening = new Path2D('M0 300 H500 V895 L293 913 Q314 953 264 983 Q235 1002 208 1009 Q159 995 139 945 L124 885 H0Z');
+  const shadow=body.createRadialGradient(209,953,32,212,948,98);
+  shadow.addColorStop(0,'#29172f');
+  shadow.addColorStop(.8,'#584061');
+  shadow.addColorStop(1,'#b8a4c7');
+  body.save();
+  body.clip(opening);
+  fill(body,'M132 929 Q144 865 182 862 Q238 865 278 889 Q308 934 273 993 L205 1025 L132 974Z',shadow);
+  body.restore();
   arm.save();
-  arm.globalCompositeOperation='source-atop';
-  arm.lineWidth=4;
-  arm.strokeStyle='#632d32';
-  arm.stroke(new Path2D('M194 797 Q166 869 146 915 Q132 949 157 975'));
+  arm.globalCompositeOperation='destination-over';
+  const skin=arm.createLinearGradient(130,960,273,980);
+  skin.addColorStop(0,'#ce6a4b');
+  skin.addColorStop(.42,'#f89e6e');
+  skin.addColorStop(.84,'#f49365');
+  skin.addColorStop(1,'#af5037');
+  fill(arm,'M143 936 Q163 911 270 924 Q281 978 254 1029 L162 1036 Q142 984 143 936Z',skin);
+  fill(arm,'M145 916 L170 859 L219 884 L247 954 L153 955Z','#ffb180');
   arm.restore();
-  return {body:body.canvas, arm:arm.canvas};
+  arm.globalCompositeOperation='source-atop';
+  arm.lineWidth=2;
+  arm.strokeStyle='#542234';
+  arm.stroke(new Path2D('M170 859 Q158 886 144 916 Q134 954 156 991 M286 820 C274 883 284 957 265 989'));
+  return {body:body.canvas, arm:arm.canvas, opening};
 }
 
 // Cover the fixed iris from the upper lid down. The lash line follows
@@ -120,27 +137,43 @@ function smooth(a,b,t) {
   return x*x*(3-2*x);
 }
 
-// Animate the lower jaw from the original smile. The corners, teeth and
-// upper lip are stationary. Distances are measured along the tilted jaw.
+// Key the lips and corners in the tilted coordinate system of the smile.
+// The upper lip leads, then the jaw follows. Preserve the original ink and highlights.
 function smileFrames(image) {
-  const x=538, y=450, w=152, h=106;
+  const x=524, y=438, w=177, h=124;
   const src=layer(w,h);
   src.drawImage(image,-x,-y);
   const pixels=src.getImageData(0,0,w,h).data;
   const frames=[];
   const c=Math.cos(.28), s=Math.sin(.28);
-  for(let n=1;n<=20;n++) {
+  const pulse=(a,b,end,t)=>smooth(a,b,t)-smooth(b,end,t);
+  const step=25;
+  for(let t=0;t<=1700;t+=step) {
+    const upper=5*pulse(65,250,445,t)-2*pulse(270,445,620,t)
+      +8*pulse(475,685,990,t)+3*pulse(975,1190,1530,t);
+    const jaw=9*pulse(105,290,520,t)+15*pulse(515,735,1080,t)
+      +6*pulse(1030,1275,1670,t);
+    const round=.07*pulse(90,275,465,t)+.15*pulse(515,775,1190,t)
+      +.055*pulse(1160,1330,1670,t);
+    if(!upper && !jaw && !round) { frames.push(null); continue; }
     const frame=layer(w,h);
     const cel=frame.createImageData(w,h);
     for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
       const dx=i+x-612, dy=j+y-477;
       const u=c*dx-s*dy, v=s*dx+c*dy;
-      const across=Math.max(0,1-(u/61)**2);
-      const travel=n*across;
-      // Keep the contour of the lip intact and let the chin absorb the motion.
-      const rise=travel*Math.max(0,Math.min(1,(v-14)/(40-travel),(80-v)/(14+travel)));
-      const tx=Math.min(w-1.01,i+rise*s);
-      const ty=Math.min(h-1.01,j+rise*c);
+      const edge=Math.min(smooth(0,12,i),smooth(0,12,w-1-i),
+        smooth(0,10,j),smooth(0,10,h-1-j));
+      const side=Math.abs(u);
+      const corner=round*edge*(1-smooth(55,81,side))*smooth(-19,2,v)*(1-smooth(53,78,v));
+      const du=u*corner/(1-corner);
+      const width=Math.abs(u+du);
+      const top=upper*(1-.55*smooth(10,71,width));
+      const bottom=jaw*Math.max(0,1-(width/68)**2);
+      // Keep the lip outlines at full thickness while closing the space between them.
+      const lift=top-(bottom+top)*Math.min(1,Math.max(0,(v-top-8)/(44-bottom-top)));
+      const dv=-edge*lift*smooth(-18,0,v)*(1-smooth(52,81,v))*(1-smooth(62,80,width));
+      const tx=Math.min(w-1.001,Math.max(0,i+du*c+dv*s));
+      const ty=Math.min(h-1.001,Math.max(0,j-du*s+dv*c));
       const a=Math.floor(tx), b=Math.floor(ty), f=tx-a, g=ty-b;
       const k=4*(b*w+a), dst=4*(j*w+i);
       for(let ch=0;ch<4;ch++) {
@@ -153,11 +186,8 @@ function smileFrames(image) {
     frames.push(frame.canvas);
   }
   return (ctx,t)=>{
-    if (t>1700) return;
-    const pulse=(a,b,end)=>smooth(a,b,t)-smooth(b,end,t);
-    const lift=10*pulse(80,290,500)+20*pulse(490,720,1050)+8*pulse(1070,1320,1660);
-    const index=Math.round(lift)-1;
-    if(index>=0) ctx.drawImage(frames[index],x,y);
+    const frame=frames[Math.round(t/step)];
+    if(frame) ctx.drawImage(frame,x,y);
   };
 }
 
@@ -165,7 +195,7 @@ async function start() {
   const source = new Image();
   source.src = 'welcome_1254.webp';
   await source.decode();
-  const {body,arm} = rig(source);
+  const {body,arm,opening} = rig(source);
   const greeting = smileFrames(source);
   const ctx = layer();
   const canvas = ctx.canvas;
@@ -198,16 +228,17 @@ async function start() {
     const swing = t => .5-.5*Math.cos(2*Math.PI*Math.min(1,Math.max(0,t)));
     const wave = t => swing((t-80)/835)+.76*swing((t-915)/925);
     const lift = smooth(0,400,phase)-smooth(1480,2080,phase);
-    const elbow = .098*wave(phase)+.028*lift;
+    const elbow = .088*wave(phase)+.014*lift;
     const elapsed = ms-nextBlink;
     const blink = Math.max(0,Math.min(1,elapsed/78,(226-elapsed)/118));
     if (elapsed>226) nextBlink = ms+2750+Math.random()*2200;
     ctx.clearRect(0,0,size,size);
     ctx.drawImage(body,0,0);
     ctx.save();
-    ctx.translate(207,977);
+    ctx.clip(opening);
+    ctx.translate(202,930);
     ctx.rotate(elbow);
-    ctx.translate(-207,-977);
+    ctx.translate(-202,-930);
     ctx.drawImage(arm,0,0);
     ctx.restore();
     greeting(ctx,phase);
