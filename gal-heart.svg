@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+<defs>
+<linearGradient id="silver" x2=".36" y2="1"><stop stop-color="#fff"/><stop offset=".2" stop-color="#947ca0"/><stop offset=".34" stop-color="#fff"/><stop offset=".52" stop-color="#786574"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#9f808c"/></linearGradient>
+<linearGradient id="ruby" x2=".22" y2="1"><stop stop-color="#ffedf8"/><stop offset=".24" stop-color="#ff6cbb"/><stop offset=".53" stop-color="#e90068"/><stop offset="1" stop-color="#870044"/></linearGradient>
+<path id="heart" d="M80 129C49 104 17 86 17 53C17 19 56 9 80 38C104 9 143 19 143 53C143 86 111 104 80 129Z"/>
+<path id="shine" d="M0-22Q2-2 18 0Q2 2 0 22Q-2 2-18 0Q-2-2 0-22" fill="#fff"/>
+</defs>
+<use href="#heart" stroke="#421127" stroke-width="21"/>
+<use href="#heart" stroke="url(#silver)" stroke-width="17"/>
+<use href="#heart" stroke="white" stroke-dasharray=".6 9" stroke-linecap="round" stroke-width="6"/>
+<use href="#heart" fill="url(#ruby)" stroke="#8b0248" stroke-width="3" transform="translate(8 7) scale(.9)"/>
+<path fill="#ffb8e6" d="M32 56L54 72L80 117L68 89L112 73L127 47L120 80L80 118Z" opacity=".6"/>
+<ellipse fill="#fff" transform="translate(48 43) rotate(-30)" rx="13" ry="6"/>
+<use href="#shine" x="121" y="23"/><use href="#shine" x="28" y="89"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 128">
+<defs>
+ <g id="spot"><path fill="#d91c70" d="M-17 2Q-14-18 4-12T15 7Q4 21-17 2"/>
+ <path fill="#2b1021" d="M-18 8Q-28 1-18-10T-4-13Q-1-10-9-6T-13 4Q-12 12-18 8M9-13Q19-18 20-7T17 2Q11 1 12-4Z M-7 9Q1 12 11 5T15 10Q8 18-5 16Z"/></g>
+ <path id="fleck" d="M-7-1Q-4-11 4-6T2 6Q-8 7-7-1" fill="#42132d"/>
+</defs>
+<use href="#spot" transform="translate(21 25) rotate(-33) scale(.82 1)"/>
+<use href="#spot" transform="translate(85 16) rotate(22) scale(1 .67)"/>
+<use href="#spot" transform="translate(140 38) rotate(65) scale(1.24 .84)"/>
+<use href="#spot" transform="translate(62 62) rotate(142) scale(1.16 .93)"/>
+<use href="#spot" transform="translate(15 99) rotate(-72) scale(1.14 .72)"/>
+<use href="#spot" transform="translate(104 97) rotate(24) scale(1.25 1.19)"/>
+<use href="#spot" transform="translate(152 109) rotate(198) scale(.76 .82)"/>
+<use href="#spot" transform="translate(57 108) rotate(29) scale(.8 .59)"/>
+<use href="#fleck" x="50" y="27"/><use href="#fleck" x="102" y="50"/><use href="#fleck" x="20" y="60"/><use href="#fleck" x="146" y="79"/><use href="#fleck" x="119" y="9"/>
+</svg>
