@@ -198,10 +198,10 @@ function mouthCels() {
     return ctx.canvas;
   }
   const half=paint('half'), closed=paint('closed'), round=paint('round');
-  // Anticipation, ya, a short stop, then hold the long vowel of "ho".
+  // Start "ya" on the existing smile and bridge both sides of the pause.
+  // Hold "ho" through the return swing, then settle on the original smile.
   const sheet=[
-    [3,null],[6,half],[11,null],[13,half],[15,closed],
-    [24,round],[27,half]
+    [8,null],[11,half],[14,closed],[17,half],[27,round],[31,half]
   ];
   return (ctx,t)=>{
     const frame=Math.floor(t*24/1000);
