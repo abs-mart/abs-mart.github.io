@@ -1,4 +1,4 @@
-// The everyday pose has its own wrist pivot and eyelid contours.
+// The everyday pose has its own arm outline and eyelid contours.
 // All coordinates are in the original 1254px square illustration.
 const art = document.querySelector('.santa-art');
 const picture = art.querySelector('img');
@@ -18,19 +18,25 @@ function fill(ctx, path, color) {
 function rig(image) {
   const body = layer();
   body.drawImage(image,0,0,size,size);
-  const hand = layer(412,780);
-  const outline = new Path2D('M20 340 H248 L284 519 L300 556 L319 575 Q331 566 343 540 Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 C335 630 342 650 310 690 L297 733 Q255 760 214 732 L194 682 L20 618 Z');
-  hand.save();
-  hand.clip(outline);
-  hand.clip(new Path2D('M0 0 H412 V780 H219 L210 700 L171 642 L0 627Z'));
-  hand.drawImage(image,0,0,size,size);
-  hand.restore();
-  hand.lineWidth=2.5;
-  hand.strokeStyle='#642134';
-  hand.stroke(new Path2D('M304 563 L319 575 Q331 566 343 540 Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 C335 630 342 650 310 690 L300 724'));
+  // Keep every pixel between the fingers and the cuff on one moving layer.
+  const arm = layer(412,1020);
+  const outline = new Path2D(
+    'M20 340 H248 L284 519 L300 556 L319 575 Q331 566 343 540 '+
+    'Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 '+
+    'C335 630 342 650 310 690 L308 703 Q330 722 323 749 '+
+    'L317 780 Q313 813 286 822 C274 878 281 969 264 987 '+
+    'Q211 1022 185 1001 Q126 973 144 916 L175 851 L193 800 '+
+    'L175 774 L176 695 L148 650 L20 618Z');
+  arm.save();
+  arm.clip(outline);
+  arm.drawImage(image,0,0,size,size);
+  arm.restore();
+  arm.lineWidth=2.5;
+  arm.strokeStyle='#642134';
+  arm.stroke(new Path2D('M304 563 L319 575 Q331 566 343 540 Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 C335 630 342 650 310 690 L307 703'));
   body.save();
   body.clip(outline);
-  body.clearRect(0,0,412,780);
+  body.clearRect(0,0,412,1020);
   body.restore();
 
   // Continue the hair and shirt behind the thumb when it swings out.
@@ -56,22 +62,6 @@ function rig(image) {
   strands.drawImage(image,0,0,size,size);
   body.drawImage(strands.canvas,0,0);
   fill(body,'M359 579 Q378 571 399 578 Q379 577 365 604 L341 637Z','#fff4fd');
-  fill(body,'M205 696 Q226 716 259 708 L294 722 L295 759 L216 757Z','#ed956f');
-  // Keep the bracelet in front of the rotating base of the palm.
-  const beads = layer(340,810);
-  beads.clip(new Path2D('M182 724 L200 702 Q210 746 251 744 Q298 746 309 705 L330 727 V790 H180Z'));
-  beads.drawImage(image,0,0,size,size);
-  // The forearm carries the bracelets. Its base stays inside the cuff.
-  const arm = layer(340,1020);
-  const sleeveEdge = new Path2D('M179 687 L211 696 Q252 734 303 682 Q328 699 325 749 L318 785 Q313 812 286 822 C274 878 281 969 264 987 Q211 1022 185 1001 Q126 973 144 916 L175 851 L193 800 L175 774Z');
-  arm.save();
-  arm.clip(sleeveEdge);
-  arm.drawImage(body.canvas,0,0);
-  arm.restore();
-  body.save();
-  body.clip(sleeveEdge);
-  body.clearRect(0,0,340,1020);
-  body.restore();
   // The inside of the cuff and back of the sleeve are revealed on the upswing.
   const cloth=body.createLinearGradient(165,815,325,853);
   cloth.addColorStop(0,'#86678b');
@@ -92,7 +82,7 @@ function rig(image) {
   arm.strokeStyle='#632d32';
   arm.stroke(new Path2D('M194 797 Q166 869 146 915 Q132 949 157 975'));
   arm.restore();
-  return {body:body.canvas, arm:arm.canvas, hand:hand.canvas, beads:beads.canvas};
+  return {body:body.canvas, arm:arm.canvas};
 }
 
 // Cover the fixed iris from the upper lid down. The lash line follows
@@ -125,64 +115,58 @@ function eyelids(ctx,t) {
   }
 }
 
-// Ease between a smile, the brief catch in "ya", and the rounded "ho".
 function smooth(a,b,t) {
   const x=Math.min(1,Math.max(0,(t-a)/(b-a)));
   return x*x*(3-2*x);
 }
 
-function greeting(ctx,t) {
-  if (t<110 || t>=1760) return;
-  const catchBreath = smooth(110,280,t)-smooth(280,470,t);
-  const pause = smooth(480,630,t)-smooth(630,825,t);
-  const round = smooth(660,900,t)-smooth(1210,1540,t);
-  const settle = smooth(1220,1460,t)-smooth(1460,1760,t);
-  const w=61-25*round-4*pause;
-  const h=59-34*catchBreath-49*pause-12*round-22*settle;
-  const y=7*round+5*pause;
-  ctx.save();
-  ctx.translate(612,477);
-  ctx.rotate(-.28);
-  // Feather the paint into the cheek, keeping the nose and jaw outline.
-  const skin=ctx.createRadialGradient(0,24,42,0,24,83);
-  skin.addColorStop(0,'#ffa17e');
-  skin.addColorStop(.84,'#ffa17e');
-  skin.addColorStop(1,'rgba(255,161,126,0)');
-  ctx.shadowBlur=5;
-  ctx.shadowColor='#ffa17e';
-  fill(ctx,'M-72 -6 Q-5 -4 68 -9 Q59 71 0 69 Q-46 73 -72 -6Z',skin);
-  ctx.shadowBlur=0;
-  ctx.shadowColor='transparent';
-  ctx.translate(0,y);
-  const top=round*19;
-  const lips = new Path2D(`M${-w} 0 Q0 ${7-top} ${w} 0 C${w*.81} ${h*.85} ${w*.42} ${h} 0 ${h} Q${-w*.63} ${h} ${-w} 0Z`);
-  ctx.strokeStyle='#c45a55';
-  ctx.lineWidth=5;
-  ctx.stroke(lips);
-  ctx.save();
-  ctx.clip(lips);
-  ctx.fillStyle='#541827';
-  ctx.fillRect(-70,-10,140,82);
-  const tongue=ctx.createLinearGradient(0,h*.35,0,h);
-  tongue.addColorStop(0,'#d44957');
-  tongue.addColorStop(1,'#ff9290');
-  fill(ctx,`M${-w*.78} ${h} Q${-w*.85} ${h*.42} 0 ${h*.4} Q${w} ${h*.28} ${w*.75} ${h}Z`,tongue);
-  const teeth = Math.min(h*.52,12)-round*9;
-  fill(ctx,`M${-w*.88} -4 L${w*.86} -4 L${w*.68} ${teeth-3} Q0 ${teeth+3} ${-w*.66} ${teeth}Z`,'#fff6fe');
-  ctx.restore();
-  ctx.lineWidth=2;
-  ctx.strokeStyle='#621d29';
-  ctx.stroke(lips);
-  fill(ctx,`M${-w-1} -2 Q0 ${6-top} ${w+1} -2 L${w} 3 Q0 ${7-top} ${-w} 2Z`,'#421322');
-  fill(ctx,`M-12 ${h+5} Q3 ${h+9} 15 ${h+3} Q6 ${h+13} -12 ${h+5}`,'#ffd7c6');
-  ctx.restore();
+// Animate the lower jaw from the original smile. The corners, teeth and
+// upper lip are stationary. Distances are measured along the tilted jaw.
+function smileFrames(image) {
+  const x=538, y=450, w=152, h=106;
+  const src=layer(w,h);
+  src.drawImage(image,-x,-y);
+  const pixels=src.getImageData(0,0,w,h).data;
+  const frames=[];
+  const c=Math.cos(.28), s=Math.sin(.28);
+  for(let n=1;n<=20;n++) {
+    const frame=layer(w,h);
+    const cel=frame.createImageData(w,h);
+    for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
+      const dx=i+x-612, dy=j+y-477;
+      const u=c*dx-s*dy, v=s*dx+c*dy;
+      const across=Math.max(0,1-(u/61)**2);
+      const travel=n*across;
+      // Keep the contour of the lip intact and let the chin absorb the motion.
+      const rise=travel*Math.max(0,Math.min(1,(v-14)/(40-travel),(80-v)/(14+travel)));
+      const tx=Math.min(w-1.01,i+rise*s);
+      const ty=Math.min(h-1.01,j+rise*c);
+      const a=Math.floor(tx), b=Math.floor(ty), f=tx-a, g=ty-b;
+      const k=4*(b*w+a), dst=4*(j*w+i);
+      for(let ch=0;ch<4;ch++) {
+        const p=k+ch, q=p+4*w;
+        cel.data[dst+ch]=(pixels[p]*(1-f)+pixels[p+4]*f)*(1-g)
+          +(pixels[q]*(1-f)+pixels[q+4]*f)*g;
+      }
+    }
+    frame.putImageData(cel,0,0);
+    frames.push(frame.canvas);
+  }
+  return (ctx,t)=>{
+    if (t>1700) return;
+    const pulse=(a,b,end)=>smooth(a,b,t)-smooth(b,end,t);
+    const lift=10*pulse(80,290,500)+20*pulse(490,720,1050)+8*pulse(1070,1320,1660);
+    const index=Math.round(lift)-1;
+    if(index>=0) ctx.drawImage(frames[index],x,y);
+  };
 }
 
 async function start() {
   const source = new Image();
   source.src = 'welcome_1254.webp';
   await source.decode();
-  const {body,arm,hand,beads} = rig(source);
+  const {body,arm} = rig(source);
+  const greeting = smileFrames(source);
   const ctx = layer();
   const canvas = ctx.canvas;
   canvas.className = 'santa-live';
@@ -210,12 +194,11 @@ async function start() {
   let time=0, previous=0, frame=0, nextBlink=2150;
   function draw(ms) {
     const phase=ms%4800;
-    // Two diminishing sweeps. The wrist trails the elbow by 85 ms.
+    // Two diminishing sweeps around the elbow, keeping the wrist relaxed.
     const swing = t => .5-.5*Math.cos(2*Math.PI*Math.min(1,Math.max(0,t)));
     const wave = t => swing((t-80)/835)+.76*swing((t-915)/925);
     const lift = smooth(0,400,phase)-smooth(1480,2080,phase);
     const elbow = .098*wave(phase)+.028*lift;
-    const wrist = .075*wave(phase-85)-.036*lift;
     const elapsed = ms-nextBlink;
     const blink = Math.max(0,Math.min(1,elapsed/78,(226-elapsed)/118));
     if (elapsed>226) nextBlink = ms+2750+Math.random()*2200;
@@ -226,12 +209,6 @@ async function start() {
     ctx.rotate(elbow);
     ctx.translate(-207,-977);
     ctx.drawImage(arm,0,0);
-    ctx.save();
-    ctx.translate(255,714);
-    ctx.rotate(wrist);
-    ctx.drawImage(hand,-255,-714);
-    ctx.restore();
-    ctx.drawImage(beads,0,0);
     ctx.restore();
     greeting(ctx,phase);
     eyelids(ctx,blink*blink*(3-2*blink));
