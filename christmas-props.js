@@ -94,7 +94,7 @@ export function createHolidayProps(T) {
 
   function gift(color = 'red', ribbonColor = 'gold', scale = 1) {
     const root = group(null, 'gift');
-    const wrap = paper(color), fabric = satin(ribbonColor);
+    const wrap = new T.MeshPhysicalMaterial({ color:0xa8091a,roughness:.29,clearcoat:.65 }), fabric = satin(ribbonColor);
     const lining = new T.MeshStandardMaterial({ color: 0xe9c995, roughness: .9, side: T.DoubleSide });
     // Five separate walls leave an actual opening when the lid is lifted.
     add(root, rounded(.94, .055, .86, .018), wrap, 0, .045, 0);
@@ -111,17 +111,19 @@ export function createHolidayProps(T) {
     }
     const lid = group(root, 'gift-lid'); lid.position.y = .88;
     add(lid, rounded(1.02, .16, .94, .03), wrap);
-    add(lid, rounded(.13, .018, .94, .006), fabric, 0, .089, 0);
-    add(lid, rounded(1.02, .018, .13, .006), fabric, 0, .09, 0);
-    for (const side of [-1, 1]) {
-      ribbon(lid, [[0, .17, 0], [side * .24, .39, -.045], [side * .39, .27, .015], [side * .25, .14, .08], [0, .17, .025]], .11, fabric, side * .55);
-      ribbon(lid, [[side * .04, .14, .03], [side * .15, .115, .25], [side * .23, .07, .48], [side * .2, -.18, .49]], .105, fabric, side * .28);
+    // Barrel lid, brass hoops, lacquer panels and a rope handle.
+    const arch = new T.CylinderGeometry(.43,.43,.97,32,1,false,0,Math.PI);
+    arch.rotateZ(Math.PI/2);
+    arch.scale(1,.63,1);
+    add(lid,arch,wrap,0,.06,0);
+    for (const d of [-1,1]) {
+      const hoop = new T.CylinderGeometry(.44,.44,.065,32,1,true,0,Math.PI);
+      hoop.rotateZ(Math.PI/2);
+      hoop.scale(1,.64,1);
+      add(lid,hoop,gold,d*.36,.06,0);
+      add(lid,rounded(.12,.08,.116,.012),fabric,d*.36,.054,.392);
     }
-    add(lid, rounded(.17, .12, .15, .045), fabric, 0, .18, .025).rotation.z = .13;
-    const tag = group(root, 'gift-tag'); tag.position.set(.29, .58, .463); tag.rotation.z = -.18;
-    add(tag, rounded(.21, .28, .018, .025), new T.MeshStandardMaterial({ color: 0xfff2d4, roughness: .8 }));
-    const tagStar = add(tag, starGeometry, gold, 0, -.025, .015); tagStar.scale.setScalar(.13);
-    cord(root, [[.17, .82, .46], [.32, .8, .47], [.3, .7, .48]], gold, .009, 12);
+    cord(lid,[[-.17,.32,0],[-.15,.42,0],[0,.44,0],[.15,.42,0],[.17,.32,0]],gold,.027,20);
     const surprise = group(root, 'gift-surprise'); surprise.visible = false;
     const luckyStar = add(surprise, starGeometry, new T.MeshStandardMaterial({ color: 0xffdc8c, metalness: .55, roughness: .2, emissive: 0xffb834, emissiveIntensity: .7 }));
     luckyStar.scale.setScalar(.53);

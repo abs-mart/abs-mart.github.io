@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520">
+ <defs>
+  <linearGradient id="foil" x2=".3" y2="1">
+   <stop stop-color="#e29023"/><stop offset=".55" stop-color="#ffdc74"/><stop offset="1" stop-color="#e69a23"/>
+  </linearGradient>
+  <g id="b">
+   <path d="M0 0C-42-14-21-57 0-43C21-57 42-14 0 0"/>
+  </g>
+  <g id="ume">
+   <g stroke="#fff7d7" stroke-width="2.2">
+    <use href="#b"/><use href="#b" transform="rotate(72)"/><use href="#b" transform="rotate(144)"/><use href="#b" transform="rotate(216)"/><use href="#b" transform="rotate(288)"/>
+   </g>
+   <circle r="11" fill="#f69921"/>
+   <path d="M0-19V19M-18-6L18 6M-12 16L12-16M-12-16L12 16M-18 6L18-6" stroke="#ffca35" stroke-width="3"/>
+   <g fill="#ffc32e"><circle cy="-19" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="-12" cy="16" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="-18" cy="6" r="3"/></g>
+  </g>
+  <path id="shine" d="M0-16Q2-2 12 0Q2 2 0 16Q-2 2-12 0Q-2-2 0-16" fill="#fff"/>
+ </defs>
+ <g fill="none" stroke-linecap="round">
+  <path d="M-10 145H93M46 159H131M-9 173H58M90 32H289M231 48H341M221 16H261" stroke="url(#foil)" stroke-width="10"/>
+  <path d="M-20 205H74M21 218H110M148 59H235" stroke="#fffef1" stroke-width="8"/>
+ </g>
+ <path d="M-8 141Q31 71 105 43L172 29L220 1L167 21L110 30L136 0L122-3L89 32L32 57L-9 63Z" fill="#a03728"/>
+ <g fill="#c71e33" stroke="#ffefb1" stroke-width="2">
+  <circle cx="177" cy="24" r="11"/><circle cx="86" cy="88" r="13"/><circle cx="116" cy="111" r="8"/>
+ </g>
+ <use href="#ume" fill="#fffdf2" transform="translate(112 35) rotate(31) scale(.79)"/>
+ <use href="#ume" fill="#ed2038" transform="translate(30 44) rotate(-27) scale(1.26)"/>
+ <use href="#ume" fill="#ff7380" transform="translate(48 114) rotate(-12) scale(.64)"/>
+ <use href="#ume" fill="#de1427" transform="translate(215 8) rotate(14) scale(.47)"/>
+ <use href="#shine" x="155" y="83"/><use href="#shine" x="67" y="254"/>
+ <g fill="url(#foil)"><path d="M172 92l10-10 9 12-12 7zM235 82l11-1-1 11-12 1zM21 295l14-6 5 16-13 4zM94 198l10-6 4 9-10 3z"/></g>
+ <use href="#ume" fill="#fff9e7" transform="translate(20 352) scale(.68)"/>
+ <use href="#ume" fill="#ef3a3c" transform="translate(61 393) rotate(-20) scale(.46)"/>
+ <use href="#shine" x="31" y="450"/>
+</svg>

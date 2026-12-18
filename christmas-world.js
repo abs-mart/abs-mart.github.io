@@ -27,18 +27,19 @@ function splashDone() {
 const breathe = () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
 function showFallback(error) {
-  console.warn('Christmas scene unavailable; keeping the static Christmas scene.', error);
+  console.warn('New Year scene unavailable; keeping the static New Year scene.', error);
   stage.querySelector('canvas')?.remove();
   stage.querySelector('.world-fallback').hidden = false;
-  stage.querySelector('.fallback-message').textContent = 'サンタの広場へようこそ！ゲームとツールも楽しんでね。';
+  stage.querySelector('.fallback-message').textContent = 'お正月の広場へようこそ！ゲームとツールも楽しんでね。';
   stage.dataset.state = 'fallback';
   controls.hidden = true;
 }
 
 async function initWorld() {
-  const [T, { createChristmasModels }] = await Promise.all([
+  const [T, { createNewYearModels }, { createCelebration }] = await Promise.all([
     import('./vendor/three/three.module.min.js'),
-    import('./christmas-models.js?v=craft-v2'),
+    import('./christmas-models.js?v=ny27e'),
+    import('./newyear-garden.js?v=2'),
   ]);
   await breathe();
   const canvas = document.createElement('canvas');
@@ -48,7 +49,7 @@ async function initWorld() {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
 
@@ -56,18 +57,18 @@ async function initWorld() {
   const camera = new T.OrthographicCamera(-11, 11, 3.5, -3.5, .1, 80);
   camera.position.set(0, 7.5, 17);
   camera.lookAt(0, 1.9, 0);
-  scene.add(new T.HemisphereLight(0xc9f1ff, 0x7fafa1, 1.45));
-  const key = new T.DirectionalLight(0xffe7c2, 2.8);
+  scene.add(new T.HemisphereLight(0xe9e4ff, 0xe89875, 1.12));
+  const key = new T.DirectionalLight(0xffecd2, 3.15);
   key.position.set(-5, 10, 7); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
   Object.assign(key.shadow.camera, { left: -11, right: 11, top: 7, bottom: -7, near: .5, far: 35 });
   key.shadow.normalBias = .04;
   key.shadow.bias = -.0003;
   scene.add(key);
-  const rim = new T.DirectionalLight(0x94ceff, 1.6); rim.position.set(6, 5, -5); scene.add(rim);
+  const rim = new T.DirectionalLight(0xffb46d, 2.26); rim.position.set(6, 5, -5); scene.add(rim);
 
   await breathe();
-  const models = createChristmasModels(T);
+  const models = createNewYearModels(T);
   const snowfield = models.root.getObjectByName('snowfield');
   scene.add(models.root);
   await breathe();
@@ -76,9 +77,10 @@ async function initWorld() {
   const environmentMap = pmrem.fromEquirectangular(models.environment()).texture;
   pmrem.dispose();
   scene.environment = environmentMap;
-  scene.environmentIntensity = 1.1;
+  scene.environmentIntensity = .78;
   const { actors } = models;
-  const treeLight = new T.PointLight(0xffd369, 7, 7); treeLight.position.set(.45, 3.8, .4); scene.add(treeLight);
+  const celebrate = createCelebration(T,models.root);
+  const bambooLight = new T.PointLight(0xffd369, 7, 7); bambooLight.position.set(.45, 3.8, .4); scene.add(bambooLight);
   const raycaster = new T.Raycaster();
   const pointer = new T.Vector2();
   const cameraTarget = new T.Vector2();
@@ -99,7 +101,7 @@ async function initWorld() {
   glowGradient.addColorStop(1, '#ffffff00');
   glowContext.fillStyle = glowGradient; glowContext.fillRect(0, 0, 128, 128);
   const glowTexture = new T.CanvasTexture(glowCanvas);
-  const bulbs = actors.tree.userData.bulbs;
+  const bulbs = actors.bamboo.userData.bulbs;
   const glowPositions = new Float32Array(bulbs.length * 3);
   const glowColors = new Float32Array(bulbs.length * 3);
   bulbs.forEach((bulb, i) => {
@@ -111,12 +113,12 @@ async function initWorld() {
   glowGeometry.setAttribute('color', new T.BufferAttribute(glowColors, 3));
   const glowMaterial = new T.PointsMaterial({ map: glowTexture, vertexColors: true, size: 24, sizeAttenuation: false, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .9, toneMapped: false });
   const bulbGlows = new T.Points(glowGeometry, glowMaterial);
-  bulbGlows.name = 'tree-light-halos'; bulbGlows.raycast = () => {};
-  actors.tree.add(bulbGlows);
+  bulbGlows.name = 'bamboo-light-halos'; bulbGlows.raycast = () => {};
+  actors.bamboo.add(bulbGlows);
   const starGlowMaterial = new T.SpriteMaterial({ map: glowTexture, color: 0xffcf66, transparent: true, opacity: .7, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
   const starGlow = new T.Sprite(starGlowMaterial); starGlow.scale.set(1.8, 1.8, 1);
-  starGlow.position.copy(actors.tree.userData.star.position); starGlow.position.z += .1;
-  starGlow.raycast = () => {}; actors.tree.add(starGlow);
+  starGlow.position.copy(actors.bamboo.userData.star.position); starGlow.position.z += .1;
+  starGlow.raycast = () => {}; actors.bamboo.add(starGlow);
 
   // One particle draw call for the whole snowfield.
   const snowCount = 150;
@@ -145,11 +147,12 @@ async function initWorld() {
     narrow = nextNarrow;
     models.layout(narrow);
     glowMaterial.size = narrow ? 17 : 24;
-    treeLight.position.set(narrow ? .1 : .2, 3.3, narrow ? -.3 : .4);
+    bambooLight.position.set(actors.bamboo.position.x, 3.3, .7);
     const viewHeight = narrow
       ? Math.max(6.4, 10.4 / (width / height))
       : Math.max(5.6, 18.4 / (width / height));
     const halfWidth = viewHeight * width / height / 2;
+    models.garden.layout(narrow,halfWidth);
     Object.assign(camera, { left: -halfWidth, right: halfWidth, top: viewHeight / 2, bottom: -viewHeight / 2 });
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -181,35 +184,55 @@ async function initWorld() {
     const t = elapsed;
     const progress = Math.min((t - effectStarted) / 1.65, 1);
     const effect = progress < 1 ? Math.sin(progress * Math.PI) : 0;
+    celebrate(activeCharacter,actors[activeCharacter],t-effectStarted,narrow,animation);
     for (const [id, actor] of Object.entries(actors)) {
       actor.position.copy(actor.userData.basePosition);
       actor.rotation.z = 0;
       if (animation && activeCharacter === id) {
-        actor.position.y += effect * (id === 'tree' ? .08 : .28);
-        actor.rotation.z = Math.sin(progress * Math.PI * 4) * effect * .06;
+        // The bases rest on the snow. Only the cat rocks on its cushion.
+        if (id==='cat') actor.rotation.z = Math.sin(progress*Math.PI*4)*effect*.038;
       }
     }
-    const wave = actors.santa.userData.wave;
-    wave.rotation.z = animation ? Math.sin(t * 2.4) * .13 : -.18;
-    if (activeCharacter === 'santa') wave.rotation.z += animation ? Math.sin(t * 14) * effect * .45 : -.45;
-    actors.santa.userData.head.rotation.z = animation ? Math.sin(t * 1.3) * .025 : 0;
-    actors.reindeer.userData.head.rotation.z = activeCharacter === 'reindeer' ? (animation ? Math.sin(t * 10) * effect * .18 : .15) : 0;
-    actors.snowman.rotation.y = activeCharacter === 'snowman' && animation ? Math.sin(progress * Math.PI * 2) * effect * .6 : 0;
-    const star = actors.tree.userData.star;
+    const cat = actors.cat.userData;
+    const beckon = animation && activeCharacter==='cat' ? effect : 0;
+    const pulse = animation ? Math.sin(t*2.4) : 0;
+    cat.wave.rotation.z = -.045 + pulse*.075 - beckon*.13;
+    cat.paw.rotation.x = .13 + pulse*.19 + beckon*(.36+.48*Math.sin(t*12));
+    cat.head.rotation.z = pulse*.022 + beckon*.09;
+    cat.gaze.visible = beckon < .61;
+    cat.gaze.scale.y = 1 - Math.min(1,beckon/.61)*.64;
+    cat.happy.visible = !cat.gaze.visible;
+    cat.tail.rotation.z = pulse*.13 - beckon*.24;
+    cat.ears.forEach((ear,i) => {
+      ear.rotation.z = beckon*(i ? -1 : 1)*(.16+.14*Math.sin(t*13+i));
+    });
+    const mochi = actors.mochi.userData;
+    const bounce = animation && activeCharacter==='mochi' ? effect : 0;
+    const rise = Math.sin(progress*Math.PI*5)*bounce;
+    const hop = Math.min(1, Math.max(0,(progress-.12)*2.8));
+    const rebound = Math.min(1, Math.max(0,(progress-.48)*4.2));
+    const stretch = 1 + rise*.14;
+    mochi.cake.scale.set(1/Math.sqrt(stretch),stretch,1/Math.sqrt(stretch));
+    mochi.head.position.y = 1.90 + (bounce ? 4*hop*(1-hop)*.94 + 4*rebound*(1-rebound)*.27 : 0);
+    mochi.head.rotation.z = -.38*rise;
+    const fan = actors.bamboo.userData.crest;
+    const spread = activeCharacter==='bamboo' && animation ? effect : 0;
+    fan.scale.x = 1.23*(.82+.28*spread);
+    fan.rotation.z = .11*spread*Math.sin(progress*12);
+    const star = actors.bamboo.userData.star;
     star.rotation.y = animation ? Math.sin(t * .8) * .22 : 0;
-    star.scale.setScalar(activeCharacter === 'tree' ? 1.18 + (animation ? effect * .15 : 0) : 1);
+    star.scale.setScalar(activeCharacter === 'bamboo' ? 1.08 + (animation ? effect * .24 : 0) : 1);
     const shimmer = animation ? .82 + Math.sin(t * 1.7) * .12 : .9;
-    glowMaterial.opacity = activeCharacter === 'tree' ? 1 : shimmer;
-    starGlowMaterial.opacity = activeCharacter === 'tree' ? .95 : shimmer * .8;
-    treeLight.intensity = activeCharacter === 'tree' ? 18 : 10;
+    glowMaterial.opacity = activeCharacter === 'bamboo' ? 1 : shimmer;
+    starGlowMaterial.opacity = activeCharacter === 'bamboo' ? .95 : shimmer * .8;
+    bambooLight.intensity = activeCharacter === 'bamboo' ? 18 : 10;
     const target = actors.gift.userData.open ? 1 : 0;
     giftProgress = animation ? T.MathUtils.lerp(giftProgress, target, .13) : target;
-    actors.gift.userData.lid.position.y = .88 + giftProgress * .67;
-    actors.gift.userData.lid.rotation.z = giftProgress * -.2;
-    actors.gift.userData.lid.rotation.x = giftProgress * -.1;
-    actors.gift.userData.surprise.visible = giftProgress > .25;
-    actors.gift.userData.surprise.position.y = 1.15 + (animation ? Math.sin(t * 3) * .07 : 0);
-    actors.gift.userData.surprise.rotation.y = animation ? t * .65 : 0;
+    const chest = actors.gift.userData;
+    chest.hinges.rotation.x = -giftProgress*1.78;
+    chest.surprise.visible = giftProgress > .3;
+    chest.surprise.position.y = .64 + giftProgress*.78 + (animation ? Math.sin(t*3)*.08 : 0);
+    chest.surprise.rotation.y = animation ? Math.sin(t*2)*.55 : 0;
     for (let i = 0; i < snowCount; i++) {
       const seed = snowSeeds[i];
       snowPositions[i * 3] = seed.x * (narrow ? .43 : 1) + Math.sin(t * .3 + i) * .12;
@@ -240,17 +263,16 @@ async function initWorld() {
     if (!destroyed && !contextLost && moving() && inView && !document.hidden) frame = requestAnimationFrame(tick);
   }
   const responses = {
-    santa: 'サンタ「メリークリスマス！今年もいっぱい遊ぼうね！」',
-    reindeer: 'トナカイ「プレゼントのお届け、準備オッケー！」',
-    tree: 'ツリーがキラキラ！てっぺんの星もごきげんです。',
-    snowman: '雪だるま「寒い日も、ここならワクワクだね！」',
+    cat: '招き猫「今年もたくさん福を招くにゃ！」',
+    mochi: '鏡餅「もちっと近くにおいで〜！」',
+    bamboo: '門松の梅が咲いたよ。今年もいい年になりますように！',
   };
   function interact(id) {
     if (!actors[id] || destroyed || contextLost) return;
     activeCharacter = id; effectStarted = elapsed;
     if (id === 'gift') {
       actors.gift.userData.open = !actors.gift.userData.open;
-      message.textContent = actors.gift.userData.open ? 'プレゼントの中には、ワクワクする星！下のゲームも開けてみてね。' : 'もう一度リボンを結んだよ。また開けてみてね！';
+      message.textContent = actors.gift.userData.open ? '福箱から一番星！今年の運勢は大吉！' : '福箱を閉じたよ。また開けてみてね！';
     } else message.textContent = responses[id];
     document.querySelectorAll('[data-character]').forEach(button => {
       button.classList.toggle('is-active', button.dataset.character === id);

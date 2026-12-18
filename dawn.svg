@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+ <defs>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff7563"/><stop offset=".47" stop-color="#f73532"/><stop offset="1" stop-color="#ec1837"/></linearGradient>
+  <linearGradient id="peak" x2="0" y2="1"><stop stop-color="#53a4db"/><stop offset="1" stop-color="#205993"/></linearGradient>
+  <path id="cloud" d="M0 0h136m-92 15h156M66-15h40" stroke="#fff9dc" stroke-width="9" stroke-linecap="round"/>
+ </defs>
+ <circle cx="400" cy="237" r="211" fill="none" stroke="#ffc975" stroke-width="2"/>
+ <circle cx="400" cy="237" r="200" fill="url(#sun)"/>
+ <use href="#cloud" x="98" y="157"/><use href="#cloud" x="520" y="221"/>
+ <path fill="url(#peak)" d="M0 480Q239 405 351 244L381 249 407 241 448 246Q583 410 800 480Z"/>
+ <path fill="#fff1db" d="M272 332Q316 292 351 244L381 249 407 241 448 246Q490 298 535 335L459 300 471 332 420 292 397 324 369 291 328 324 339 298Z"/>
+ <use href="#cloud" x="95" y="392"/><use href="#cloud" x="535" y="423"/>
+ <path fill="none" stroke="#fff8d9" stroke-width="5" stroke-linecap="round" d="M460 115q19-3 32 14 6-22 27-25m-116 57q14-3 24 10 6-16 20-18"/>
+</svg>

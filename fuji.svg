@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270">
+ <defs>
+  <linearGradient id="edge"><stop stop-color="white" stop-opacity="0"/><stop offset=".16" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <linearGradient id="bottom" x2="0" y2="1"><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <mask id="sides"><rect width="800" height="270" fill="url(#edge)"/></mask>
+  <mask id="base"><rect width="800" height="270" fill="url(#bottom)"/></mask>
+  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#428dd0"/><stop offset=".84" stop-color="#81d3dc"/></linearGradient>
+  <linearGradient id="gold" x2=".4" y2="1"><stop stop-color="#ffea81"/><stop offset="1" stop-color="#e99315"/></linearGradient>
+  <path id="cloud" d="M0 0h150m-126 17h180m-125 17h57" stroke="url(#gold)" stroke-width="13" stroke-linecap="round" fill="none"/>
+ </defs><g mask="url(#sides)"><g mask="url(#base)">
+ <path d="M0 237Q220 205 419 39L443 42 471 36 508 43Q624 162 800 203V270H0Z" fill="url(#blue)"/>
+ <path d="M0 237Q220 205 419 39L443 42 376 124 392 95 245 190 302 146Z" fill="#528ac5"/>
+ <path d="M508 43Q624 162 800 203V250L579 153 513 93 539 135 468 50Z" fill="#4099bd"/>
+ <path d="M269 146Q345 102 419 39L443 42 471 36 508 43Q564 101 630 140L539 101 555 128 486 79 495 118 456 76 405 127 421 90 351 129 372 96Z" fill="#fffefa"/>
+ <path d="M456 76L471 36 508 43Q564 101 630 140L539 101 555 128 486 79 495 118Z" fill="#ffead2"/>
+ <path d="M302 59q19-4 38 14 5-24 31-29M255 92q13-2 26 9 4-16 20-20" stroke="#166e87" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <use href="#cloud" x="42" y="120"/><use href="#cloud" x="523" y="165"/>
+ <g fill="#fffbdd"><path d="M0 148Q43 121 112 167Q141 152 193 190Q226 161 288 202Q363 135 440 207Q487 181 552 207Q632 171 690 194Q750 140 800 184V270H0Z"/></g>
+ <g stroke="#fff9e6" stroke-width="9" stroke-linecap="round"><path d="M105 156h250m-96-13h50m296-18h170m-54-15h53"/></g>
+</g></g></svg>
