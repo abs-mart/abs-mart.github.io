@@ -190,7 +190,7 @@ async function start() {
     canvas.style.transform='rotate('+(.68*Math.sin(ms/780))+'deg)';
   }
   function tick(now) {
-    if(now-previous>=1000/48) {
+    if(!document.documentElement.classList.contains('splash-lock') && now-previous>=1000/48) {
       time+=Math.min(50,now-previous);
       previous=now;
       draw(time);

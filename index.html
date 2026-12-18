@@ -31,9 +31,9 @@
   <link rel="stylesheet" href="style.css?v=20261130-pagetuck" />
   <link rel="stylesheet" href="toyland.css?v=20261219" />
   <link rel="stylesheet" href="splash.css?v=20261101-splash3" />
-  <script src="season.js?v=20261219-up1"></script>
+  <script src="season.js?v=20261219-entry1"></script>
   <script>(function(){var r=document.documentElement,f=/[?&]splash\b/.test(location.search),k='abs-splash-'+(r.dataset.edition==='christmas'?'xmas-2026':r.dataset.edition==='newyear'?'newyear-2027':'regular'),seen=false;try{seen=sessionStorage.getItem(k)==='1'}catch(e){}var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,save=navigator.connection&&navigator.connection.saveData;if(f||(!seen&&!calm&&!save&&!location.hash&&!document.hidden)){r.classList.add('splash-on','splash-lock');try{sessionStorage.setItem(k,'1')}catch(e){}setTimeout(function(){r.classList.remove('splash-on','splash-lock')},16500)}})();</script>
-  <noscript><link rel="stylesheet" href="regular.css?v=20261219-up1" /></noscript>
+  <noscript><link rel="stylesheet" href="regular.css?v=20261219-entry1" /></noscript>
   <link rel="modulepreload" href="vendor/three/three.module.min.js" />
   <script type="application/ld+json">
   {
@@ -1022,13 +1022,14 @@
       import("./december/christmas-world.js");
       import("./december/santa-live.js");
     } else {
-      import("./newyear-intro.js");
       if (edition === "newyear") {
+        import("./newyear-intro.js");
         import("./christmas-world.js?v=ny27e");
         import("./santa-live.js?v=ny27c");
       } else {
+        import("./regular-intro.js?v=1");
         import("./playground.js");
-        import("./welcome-live.js?v=still1");
+        import("./welcome-live.js?v=entry1");
       }
     }
   </script>
