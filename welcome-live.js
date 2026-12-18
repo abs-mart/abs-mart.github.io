@@ -137,46 +137,76 @@ function smooth(a,b,t) {
   return x*x*(3-2*x);
 }
 
-// One smile per wave. Lift the corners toward the cheeks and keep the
-// shape of the teeth and the tilt of the original mouth throughout.
-function smileFrames(image) {
-  const x=511, y=425, w=203, h=139;
-  const src=layer(w,h);
-  src.drawImage(image,-x,-y);
-  const pixels=src.getImageData(0,0,w,h).data;
-  const frames=[];
-  const c=Math.cos(.28), s=Math.sin(.28);
-  const steps=32;
-  for(let n=1;n<=steps;n++) {
-    const frame=layer(w,h);
-    const cel=frame.createImageData(w,h);
-    for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
-      const dx=i+x-612, dy=j+y-477;
-      const u=c*dx-s*dy, v=s*dx+c*dy;
-      const side=Math.abs(u);
-      const corner=smooth(13,61,side);
-      const cheek=(1-smooth(66,94,side))*smooth(-28,-6,v)*(1-smooth(4,56,v));
-      const center=(1-smooth(42,72,side))*smooth(-14,0,v)*(1-smooth(60,81,v));
-      const amount=n/steps;
-      const du=-amount*(u/62)*4.2*cheek;
-      const dv=amount*(corner*cheek*(u<0?7:6)+center*(2.2-4.8*smooth(12,56,v)));
-      const tx=Math.min(w-1.001,Math.max(0,i+du*c+dv*s));
-      const ty=Math.min(h-1.001,Math.max(0,j-du*s+dv*c));
-      const a=Math.floor(tx), b=Math.floor(ty), f=tx-a, g=ty-b;
-      const k=4*(b*w+a), dst=4*(j*w+i);
-      for(let ch=0;ch<4;ch++) {
-        const p=k+ch, q=p+4*w;
-        cel.data[dst+ch]=(pixels[p]*(1-f)+pixels[p+4]*f)*(1-g)
-          +(pixels[q]*(1-f)+pixels[q+4]*f)*g;
-      }
+// Four held drawings at 24 fps. The open smile is the untouched artwork.
+// Paint the other cels once, in the local coordinate system of the face.
+function mouthCels() {
+  function paint(pose) {
+    const ctx=layer(176,126);
+    ctx.translate(88,42);
+    ctx.rotate(-.28);
+    const shade=(y0,y1,...colors)=>{
+      const g=ctx.createLinearGradient(0,y0,0,y1);
+      colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
+      return g;
+    };
+    const path=(d,color)=>fill(ctx,d,color);
+    // A common matte hides the original smile without touching the jaw or nose.
+    ctx.save();
+    ctx.shadowBlur=5;
+    ctx.shadowColor='#faa377';
+    path('M-66 -6 Q0 -10 67 -6 Q62 32 34 54 Q18 74 0 74 Q-20 74 -39 52 Q-64 28 -66 -6Z',
+      shade(-7,74,'#fba57b','#f9a376','#f8a177'));
+    ctx.restore();
+
+    const ink='#390e17';
+    const lip='#ed8974';
+    const pink='#ffd0b1';
+    const teeth=shade(5,16,'#c2b9ca','#fffaff','#fffaff');
+    const mouth=shade(3,45,'#31090e','#741e27','#9d4354');
+    const tongue=shade(15,50,'#b64450','#fa827e','#ff9995');
+    if (pose==='closed') {
+      path('M-49 13 Q-9 36 48 12 Q11 41 -31 25Z',lip);
+      path('M-50 11 Q-10 34 49 10 C40 19 -19 39 -50 11Z',ink);
+      path('M-51 13 Q-52 9 -47 10 L-43 15Z M45 11 Q53 6 48 13 L43 15Z',ink);
+      path('M-22 29 Q0 34 21 27 Q2 40 -22 29Z','#f78c80');
+      path('M-10 31 Q1 34 13 30 Q6 35 -10 31Z',pink);
+    } else if (pose==='half') {
+      path('M-58 5 Q-15 10 56 4 Q36 43 0 44 Q-37 43 -58 5Z',lip);
+      path('M-56 7 Q-14 11 55 6 Q34 38 0 39 Q-35 38 -56 7Z',mouth);
+      path('M-39 23 Q-33 12 -6 15 Q27 12 38 22 Q0 55 -39 23Z',tongue);
+      path('M-32 28 Q-21 21 1 22 Q25 21 30 29 Q1 48 -32 28Z','#fa827b');
+      path('M-49 8 Q0 11 48 7 L36 16 L33 14 Q0 20 -32 15 L-35 17Z',ink);
+      path('M-46 9 Q-3 12 45 8 L36 14 L33 13 Q0 18 -32 14 L-35 16Z',teeth);
+      path('M-57 6 Q-2 10 56 5 L53 8 Q-4 11 -55 9Z',ink);
+      path('M-57 6 Q-5 68 56 5 Q39 38 0 40 Q-36 38 -57 6Z',shade(8,40,ink,'#852a36'));
+      path('M-57 6 Q-55 4 -50 7 L-54 12Z M49 6 Q58 2 56 8 L51 13Z',ink);
+      path('M-21 40 Q0 46 22 39 Q1 51 -21 40Z','#ff9a89');
+      path('M-12 37 Q0 38 10 36 Q0 40 -12 37Z','#ffb6aa');
+      path('M-10 42 Q0 45 12 41 Q3 46 -10 42Z',pink);
+    } else {
+      // Rounded vowel: a curved upper lip, little visible enamel, lower tongue.
+      path('M-35 12 C-28 5 19 4 35 11 Q32 52 0 54 Q-31 51 -35 12Z',lip);
+      path('M-33 13 Q-5 4 33 11 Q29 47 0 48 Q-29 47 -33 13Z',mouth);
+      path('M-26 29 C-19 17 21 17 26 28 Q17 46 0 47 Q-19 45 -26 29Z',tongue);
+      path('M-21 34 Q-5 26 21 32 Q14 45 0 46 Q-15 45 -21 34Z','#fc8883');
+      path('M-24 10 Q0 5 24 9 L18 13 Q-2 11 -19 15Z',teeth);
+      path('M-34 12 Q-6 2 34 10 L32 14 Q9 7 -31 15Z',ink);
+      path('M-34 12 Q-28 45 0 46 Q26 45 34 10 Q31 46 0 49 Q-30 47 -34 12Z',shade(12,48,ink,'#95394a'));
+      path('M-14 46 Q1 48 13 44 Q4 48 -14 46Z','#ffb6aa');
+      path('M-12 49 Q0 53 13 48 Q4 54 -12 49Z',pink);
     }
-    frame.putImageData(cel,0,0);
-    frames.push(frame.canvas);
+    return ctx.canvas;
   }
+  const half=paint('half'), closed=paint('closed'), round=paint('round');
+  // Anticipation, ya, a short stop, then hold the long vowel of "ho".
+  const sheet=[
+    [3,null],[6,half],[11,null],[13,half],[15,closed],
+    [24,round],[27,half]
+  ];
   return (ctx,t)=>{
-    const expression=smooth(60,635,t)-smooth(860,1980,t);
-    const frame=frames[Math.round(expression*steps)-1];
-    if(frame) ctx.drawImage(frame,x,y);
+    const frame=Math.floor(t*24/1000);
+    const cel=sheet.find(([end])=>frame<end)?.[1];
+    if(cel) ctx.drawImage(cel,524,435);
   };
 }
 
@@ -185,7 +215,7 @@ async function start() {
   source.src = 'welcome_1254.webp';
   await source.decode();
   const {body,arm,opening} = rig(source);
-  const greeting = smileFrames(source);
+  const greeting = mouthCels();
   const ctx = layer();
   const canvas = ctx.canvas;
   canvas.className = 'santa-live';
