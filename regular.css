@@ -24,11 +24,7 @@
 .art-orbit::before { inset:2px;border:8px dotted white; }
 #hero .santa-bubble { color:#ac1652;background:white;border:2px solid #261221;box-shadow:3px 5px #ee3a85; }
 #hero .art-star { color:#fff; text-shadow:0 0 3px #ff007a,0 0 12px white; font-size:42px; }
-#hero .santa-art img { transform-origin:50% 100%; }
-@media(prefers-reduced-motion:no-preference) {
- #hero.holiday-running .santa-art img { animation:welcome-sway 5s ease-in-out infinite; }
-}
-@keyframes welcome-sway { 0%,100% { transform:rotate(-.45deg); } 50% { transform:rotate(.45deg); } }
+.santa-live {transform-origin:50% 100%;}
 .christmas-world::before { background:linear-gradient(#fff5fb,#ffcae2);top:55%;border-top:4px solid white; }
 .world-message,.motion-toggle { color:#46132f; }
 .motion-toggle {background:white;border-color:#ef7bad;}
