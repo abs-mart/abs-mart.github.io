@@ -54,7 +54,7 @@
   if (edition !== "christmas") {
     const style = document.createElement("link");
     style.rel = "stylesheet";
-    style.href = slug+".css?v=20261219b";
+    style.href = slug+".css"+new URL(document.currentScript.src).search;
     style.setAttribute("blocking","render");
     document.head.append(style);
   }
