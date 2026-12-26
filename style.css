@@ -1102,6 +1102,11 @@ dd {
   background: #fff0fb;
 }
 
+.work-icon-park {
+  color: #0b7d43;
+  background: #ebfaf1;
+}
+
 .work-icon-racing {
   color: #e2453a;
   background: #fff5ef;
@@ -1216,6 +1221,10 @@ dd {
 
 .work-card-pdf .work-open {
   color: #d71920;
+}
+
+.work-card-park .work-open {
+  color: #0b7d43;
 }
 
 .work-card-snapfold .work-open {
