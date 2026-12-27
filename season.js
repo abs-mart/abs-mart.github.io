@@ -2,7 +2,8 @@
 (() => {
   const regular = Date.parse("2026-12-26T00:00:00+09:00");
   const newYear = Date.parse("2027-01-01T00:00:00+09:00");
-  const editionAt = now => now < regular ? "christmas" : now < newYear ? "regular" : "newyear";
+  const newYearEnd = Date.parse("2027-01-08T00:00:00+09:00");
+  const editionAt = now => now < regular ? "christmas" : now >= newYear && now < newYearEnd ? "newyear" : "regular";
   const local = ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
   const preview = local && new URLSearchParams(location.search).get("preview");
   const fixed = ["christmas","regular","newyear"].includes(preview);
@@ -19,8 +20,8 @@
         location.reload();
         return;
       }
-      const next = now < regular ? regular : newYear;
-      if (next > now) timer = setTimeout(check, Math.min(next - now, 2147483647));
+      const next = [regular, newYear, newYearEnd].find(time => time > now);
+      if (next) timer = setTimeout(check, Math.min(next - now, 2147483647));
     };
     check();
     window.addEventListener("pageshow", check);
