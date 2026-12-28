@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&amp;family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;family=Rowdies:wght@700&amp;family=Yomogi&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261227-park" />
+  <link rel="stylesheet" href="style.css?v=20261228-clearcopy" />
   <link rel="stylesheet" href="toyland.css?v=20261219" />
   <link rel="stylesheet" href="splash.css?v=20261101-splash3" />
   <script src="season.js?v=20261227-end1"></script>
@@ -250,6 +250,24 @@
         },
         "description": "つかんだファイルを振ると出てくる棚に、ちょっと置いておける無料のMacアプリ。集めたファイルをまとめて運べて、画像の縮小やPDF・ZIP作りにも対応。",
         "image": "https://abs-mart.net/work_park_generated.jpg",
+        "inLanguage": "ja",
+        "author": {
+          "@id": "https://abs-mart.net/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ClearCopy",
+        "url": "https://abs-mart.net/clearcopy/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "description": "写真や動画をコピーした後、ファイルを1つずつ読み直して元のデータと照合する無料のMacアプリ。外付けSSDへのバックアップや、中断したコピーの再開にも対応。",
+        "image": "https://abs-mart.net/work_clearcopy_generated.jpg",
         "inLanguage": "ja",
         "author": {
           "@id": "https://abs-mart.net/#organization"
@@ -604,6 +622,13 @@
           </div>
           <ol class="news-list">
             <li class="news-item">
+              <a class="news-link" href="#clearcopy">
+                <time datetime="2026-12-28">2026.12.28</time>
+                <span class="news-tag news-tag-macapp">Mac App</span>
+                <span class="news-text">Macアプリ「ClearCopy」を追加。写真や動画をコピーした後、ファイルごとに元のデータと一致するか確かめます</span>
+              </a>
+            </li>
+            <li class="news-item">
               <a class="news-link" href="#park">
                 <time datetime="2026-12-27">2026.12.27</time>
                 <span class="news-tag news-tag-macapp">Mac App</span>
@@ -629,13 +654,6 @@
                 <time datetime="2026-12-04">2026.12.04</time>
                 <span class="news-tag news-tag-tool">Tool</span>
                 <span class="news-text">「ぽいっとMP3」に「切る」を追加。波形を見ながら、音声のいらないところを切れます</span>
-              </a>
-            </li>
-            <li class="news-item">
-              <a class="news-link" href="#pagetuck">
-                <time datetime="2026-12-01">2026.12.01</time>
-                <span class="news-tag news-tag-macapp">Mac App</span>
-                <span class="news-text">PDFを編集・圧縮できるMacアプリ「Pagetuck」を追加しました。文字を直したり注釈を加えたりした書類を、圧縮して保存できます</span>
               </a>
             </li>
           </ol>
@@ -953,6 +971,22 @@
               <span class="work-cat">Mac App</span>
               <span class="work-title">Park</span>
               <span class="work-desc">ファイルをつかんで振ると、小さな棚がポンッ♡ ちょっと置いて、集めて、まとめて運べる</span>
+              <span class="work-open" aria-hidden="true">Install<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+          </article>
+
+          <article id="clearcopy" class="work-card work-card-clearcopy" data-reveal data-reveal-delay="480">
+            <a class="work-card-link" href="clearcopy/" aria-label="ClearCopyのインストール方法を見る">
+              <span class="work-new">NEW!</span>
+              <span class="work-thumb">
+                <img src="work_clearcopy_generated.jpg" alt="コピー元とコピー先の写真が一致し、「全件成功」と表示されたClearCopyの画面とぐろちゃん" width="1100" height="619" loading="lazy" decoding="async" />
+              </span>
+              <span class="work-icon work-icon-clearcopy" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/><rect x="8" y="8" width="14" height="14" rx="3"/><path d="m11.5 15 2.3 2.3 4.7-5"/></svg>
+              </span>
+              <span class="work-cat">Mac App</span>
+              <span class="work-title">ClearCopy</span>
+              <span class="work-desc">写真や動画をコピーした後、1つずつ読み直して元のデータと照合します</span>
               <span class="work-open" aria-hidden="true">Install<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
             </a>
           </article>
