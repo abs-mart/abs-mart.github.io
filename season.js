@@ -30,7 +30,7 @@
 
   const details = {
     christmas: ["christmas","santa_peace_v2_640.webp 640w, santa_peace_v2_960.webp 960w, santa_peace_v2_full.webp?v=2 1254w","クリスマス・トイランド","#102b40"],
-    regular: ["regular","welcome_640.webp 640w, welcome_960.webp 960w, welcome_1254.webp 1254w","無料ゲーム＆便利ツール","#21101c"],
+    regular: ["regular","welcome_640.webp?v=20261230-v5 640w, welcome_960.webp?v=20261230-v5 960w, welcome_1254.webp?v=20261230-v5 1254w","無料ゲーム＆便利ツール","#21101c"],
     newyear: ["newyear","furisode_640.webp 640w, furisode_960.webp 960w, furisode_1254.webp 1254w","遊べるお正月広場","#b21629"]
   };
   const [slug,srcset,title,color] = details[edition];

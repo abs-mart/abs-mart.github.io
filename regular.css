@@ -44,7 +44,14 @@ html.splash-on .splash { background:transparent; }
 }
 #hero .santa-bubble { color:#ac1652;background:white;border:2px solid #261221;box-shadow:3px 5px #ee3a85; }
 #hero .art-star { color:#fff; text-shadow:0 0 3px #ff007a,0 0 12px white; font-size:42px; }
-.santa-live {transform-origin:50% 100%;}
+/* Enlarge the portrait upward without moving the speech bubble or frame. */
+#hero .santa-art :is(img, .santa-live) {
+  transform-origin:50% 100%;
+  scale:1.12;
+}
+@media (min-width:1280px) {
+  #hero .santa-art { overflow:visible; }
+}
 .christmas-world::before { background:linear-gradient(#fff5fb,#ffcae2);top:55%;border-top:4px solid white; }
 .world-message,.motion-toggle { color:#46132f; }
 .motion-toggle {background:white;border-color:#ef7bad;}
@@ -97,13 +104,19 @@ html.opening-home .splash-skip { visibility:hidden; }
   filter:drop-shadow(0 0 5px #ffe9ba);
 }
 @media (min-width:761px) and (max-width:1040px) {
-  #hero .santa-art img { height:min(100%,calc(96vw - 302px)); }
+  #hero .santa-art :is(img, .santa-live) { transform-origin:38% 100%; }
+  /* Leave room above the rocket for the leaning pose. */
+  #hero .santa-art img {
+    height:min(100%,calc(96vw - 302px));
+    bottom:clamp(0px, calc(314px - 35vw), 44px);
+  }
   #hero .art-orbit { top:max(5%,calc(105cqh - 96vw + 302px)); }
   #hero .santa-bubble { right:2%;top:max(5%,calc(102cqh - 96vw + 302px)); }
   #hero .art-star-one { top:max(5%,calc(100cqh - 96vw + 302px)); }
   .hero-copy .hero-lead { max-width:88%; }
 }
 @media(max-width:760px) {
+  #hero .santa-art :is(img, .santa-live) { transform-origin:50% 75%; }
   #hero { padding-top:calc(var(--nav-h) + 30px); background:linear-gradient(#ffbcdb,#ffeff8 32%,#ff7cb6 66%,#ffb5d5); }
   #hero .hero-title { justify-self:center;margin-top:10px;font-size:clamp(54px,15vw,74px); }
   #hero .hero-title::after { left:81%;top:0; }

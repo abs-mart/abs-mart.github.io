@@ -1,161 +1,59 @@
-// The everyday pose has its own arm outline and eyelid contours.
-// All coordinates are in the original 1254px square illustration.
+// Eyelid coordinates are relative to the eye area of the 1254 px artwork.
 const art = document.querySelector('.santa-art');
 const picture = art.querySelector('img');
 const hero = document.querySelector('#hero');
 const size = 1254;
-const layer = (w = size, h = size) => {
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  return canvas.getContext('2d');
-};
-function fill(ctx, path, color) {
-  ctx.fillStyle = color;
-  ctx.fill(new Path2D(path));
-}
 
-function rig(image) {
-  const body = layer();
-  body.drawImage(image,0,0,size,size);
-  // Keep every pixel between the fingers and the cuff on one moving layer.
-  const arm = layer(412,1020);
-  const outline = new Path2D(
-    'M20 340 H248 L284 519 L300 556 L319 575 Q331 566 343 540 '+
-    'Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 '+
-    'C335 630 342 650 310 690 L308 703 Q330 722 323 749 '+
-    'L317 780 Q313 813 286 822 C274 878 281 969 264 982 '+
-    'Q235 1004 208 1008 Q127 980 144 916 L167 861 L175 800 '+
-    'L175 774 L176 695 L148 650 L20 618Z');
-  arm.save();
-  arm.clip(outline);
-  arm.drawImage(image,0,0,size,size);
-  arm.restore();
-  arm.lineWidth=2.5;
-  arm.strokeStyle='#642134';
-  arm.stroke(new Path2D('M304 563 L319 575 Q331 566 343 540 Q362 507 395 501 Q405 503 395 521 Q368 556 356 586 C335 630 342 650 310 690 L307 703'));
-  body.save();
-  body.clip(new Path2D('M0 325 H470 V906 L277 917 Q312 959 264 982 Q235 1002 208 1008 Q159 995 140 945 L0 916Z'));
-  body.clip(outline);
-  body.clearRect(0,0,412,1020);
-  body.restore();
-
-  // Continue the hair and shirt behind the thumb when it swings out.
-  const gold = body.createLinearGradient(314,551,390,528);
-  gold.addColorStop(0,'#90533b');
-  gold.addColorStop(.44,'#ffdfa9');
-  gold.addColorStop(.74,'#f2b57e');
-  gold.addColorStop(1,'#a96140');
-  fill(body,'M307 570 Q341 540 328 469 Q381 498 369 440 Q409 504 411 552 L392 538 L398 580 L305 630Z',gold);
-  fill(body,'M310 573 Q340 549 328 469 Q345 548 313 580Z M340 453 Q359 530 390 576 Q356 537 340 453Z M357 438 Q376 499 407 536 Q367 497 357 438Z','#673932');
-  fill(body,'M332 481 Q347 543 362 564 Q341 543 332 481Z M363 464 Q383 523 401 544 Q374 519 363 464Z','#ffe8b5');
-  fill(body,'M289 606 Q336 574 378 576 Q360 583 344 658 L306 708 L278 722Z','#fff4fd');
-  fill(body,'M310 603 Q349 572 381 576 Q351 576 309 606Z','#3a2331');
-  fill(body,'M305 614 Q331 592 357 587 Q347 600 331 655 L307 702Z','#d4bfda');
-  // Feather the join into the original strands above the thumb.
-  const strands = layer(420,550);
-  const fade = strands.createLinearGradient(0,435,0,509);
-  fade.addColorStop(0,'#fff');
-  fade.addColorStop(1,'#fff0');
-  strands.fillStyle=fade;
-  strands.fillRect(326,431,94,78);
-  strands.globalCompositeOperation='source-in';
-  strands.drawImage(image,0,0,size,size);
-  body.drawImage(strands.canvas,0,0);
-  fill(body,'M354 586 Q371 574 395 576 Q378 578 363 607 L341 637Z','#fff4fd');
-  // Restore only the narrow strip of fabric hidden by the raised forearm.
-  // Keep the original cuff in the body layer, including all of its folds.
-  const cloth=body.createLinearGradient(180,830,309,860);
-  cloth.addColorStop(0,'#94779a');
-  cloth.addColorStop(.42,'#d5c4e1');
-  cloth.addColorStop(1,'#ecdeea');
-  fill(body,'M166 869 Q193 781 279 669 L315 660 L320 772 Q292 826 282 905 L157 908Z',cloth);
-  fill(body,'M166 869 Q193 781 256 698 Q197 783 169 869Z','#4f304c');
-  fill(body,'M185 858 Q206 807 257 786 Q205 828 185 858Z','#c4b0d2');
-  fill(body,'M260 825 Q282 824 303 799 Q281 831 260 825Z','#b9a4c4');
-
-  // The opening is fixed in shirt coordinates. The arm extends below its
-  // front edge, so the rotating cut never appears on top of the fabric.
-  const opening = new Path2D('M0 300 H500 V895 L293 913 Q314 953 264 983 Q235 1002 208 1009 Q159 995 139 945 L124 885 H0Z');
-  const shadow=body.createRadialGradient(209,953,32,212,948,98);
-  shadow.addColorStop(0,'#29172f');
-  shadow.addColorStop(.8,'#584061');
-  shadow.addColorStop(1,'#b8a4c7');
-  body.save();
-  body.clip(opening);
-  fill(body,'M132 929 Q144 865 182 862 Q238 865 278 889 Q308 934 273 993 L205 1025 L132 974Z',shadow);
-  body.restore();
-  arm.save();
-  arm.globalCompositeOperation='destination-over';
-  const skin=arm.createLinearGradient(130,960,273,980);
-  skin.addColorStop(0,'#ce6a4b');
-  skin.addColorStop(.42,'#f89e6e');
-  skin.addColorStop(.84,'#f49365');
-  skin.addColorStop(1,'#af5037');
-  fill(arm,'M143 936 Q163 911 270 924 Q281 978 254 1029 L162 1036 Q142 984 143 936Z',skin);
-  fill(arm,'M145 916 L170 859 L219 884 L247 954 L153 955Z','#ffb180');
-  arm.restore();
-  arm.globalCompositeOperation='source-atop';
-  arm.lineWidth=2;
-  arm.strokeStyle='#542234';
-  arm.stroke(new Path2D('M170 859 Q158 886 144 916 Q134 954 156 991 M286 820 C274 883 284 957 265 989'));
-  return {body:body.canvas, arm:arm.canvas, opening};
-}
-
-// Cover the fixed iris from the upper lid down. The lash line follows
-// the lower lid at full closure, with a separate curve for each eye.
-function eyelids(ctx,t) {
+function eyelids(ctx, t) {
   if (t <= 0) return;
+  ctx.save();
+  ctx.translate(277,352);
   const mix = (a,b) => a+(b-a)*t;
-  for (const left of [true,false]) {
-    const skin = ctx.createLinearGradient(0,left?375:320,0,left?434:382);
-    skin.addColorStop(0,left?'#efa27d':'#ffae85');
-    skin.addColorStop(.65,'#ffb690');
-    skin.addColorStop(1,'#f79478');
-    if (left) {
-      const y=mix(377,455), corner=mix(408,419);
-      fill(ctx,`M398 407 Q412 404 410 385 L426 389 Q437 384 445 372 Q503 360 549 400 L541 412 Q484 ${y} 447 ${corner} L411 414Z`,skin);
-      fill(ctx,'M413 398 Q450 362 531 389 Q471 372 445 387 Q421 394 413 398Z','#aa4938');
-      fill(ctx,'M449 383 Q485 373 523 389 Q482 378 449 383Z','#ffd1aa');
-      fill(ctx,`M545 406 Q489 ${y-13} 447 ${corner-8} Q429 ${corner-5} 400 ${corner-8} Q419 ${corner+5} 446 ${corner+3} Q482 ${y+7} 545 406Z`,'#260f1b');
-      fill(ctx,`M457 ${corner} Q435 ${corner-3} 424 ${corner-16} Q434 ${corner+1} 447 ${corner+3} L431 ${corner+6}Z`,'#1b0a14');
-    } else {
-      const y=mix(324,389), corner=mix(330,362);
-      fill(ctx,`M617 382 Q626 347 664 327 L679 302 Q699 312 724 297 L751 301 L720 347 L708 ${corner+2} Q690 ${y} 626 386Z`,skin);
-      fill(ctx,'M673 304 Q701 328 753 293 L749 311 Q721 333 678 321Z','#edb681');
-      fill(ctx,'M678 306 Q696 325 732 311 Q700 329 678 306Z','#754330');
-      fill(ctx,'M618 365 Q643 318 710 321 Q648 325 618 365Z','#9e4330');
-      fill(ctx,'M639 352 Q660 328 696 328 Q669 331 639 352Z','#ffd1aa');
-      fill(ctx,`M621 382 Q651 ${y-14} 708 ${corner-9} Q728 ${corner-13} 746 ${corner-24} Q730 ${corner-4} 710 ${corner+3} Q672 ${y+4} 621 382Z`,'#210c18');
-      fill(ctx,`M680 ${corner+1} Q699 ${corner-11} 703 ${corner-23} L702 ${corner-10} L720 ${corner-24} Q716 ${corner-9} 703 ${corner-2} L723 ${corner} L704 ${corner+3}Z`,'#180915');
-    }
+  function fill(path, paint) {
+    ctx.fillStyle = paint;
+    ctx.fill(new Path2D(path));
   }
-}
+  function skin(x,y) {
+    const g = ctx.createLinearGradient(x,y,x+18,y+72);
+    g.addColorStop(0,'#e48a63');
+    g.addColorStop(.55,'#ffb887');
+    g.addColorStop(1,'#ff9179');
+    return g;
+  }
 
-function smooth(a,b,t) {
-  const x=Math.min(1,Math.max(0,(t-a)/(b-a)));
-  return x*x*(3-2*x);
+  // Cover the upper lash line as it travels down to the lower lid.
+  const outer = mix(143,167), mid = mix(106,194), inner = mix(147,158);
+  fill(`M105 118 Q125 125 128 111 Q186 103 223 133 L229 ${inner}
+        Q177 ${mid} 125 ${outer} L111 ${outer-4}Z`,skin(154,108));
+  fill(`M107 ${outer-12} Q129 ${outer-8} 137 ${outer-19}
+        L134 ${outer-11} Q177 ${mid-9} 226 ${inner}
+        Q175 ${mid+5} 129 ${outer+6} L113 ${outer+10} L121 ${outer+3}
+        L99 ${outer-1} L117 ${outer-4}Z`,'#340e1c');
+
+  const high = mix(60,88), centre = mix(54,124), low = mix(114,124);
+  fill(`M315 100 Q344 61 381 44 L393 35 L400 44 L421 30 L418 50
+        L424 48 L418 ${high} Q393 ${centre} 325 ${low}Z`,skin(370,49));
+  fill(`M318 ${low} Q367 ${centre-11} 398 ${high-10}
+        L394 ${high-22} L406 ${high-13} L422 ${high-27} L418 ${high-15}
+        L433 ${high-21} L422 ${high-6} L429 ${high-2} L413 ${high+3}
+        Q381 ${centre+6} 326 ${low+2}Z`,'#310d1a');
+  ctx.restore();
 }
 
 async function start() {
   const source = new Image();
-  source.src = 'welcome_1254.webp';
+  source.src = picture.src;
   await source.decode();
-  const {body,arm,opening} = rig(source);
-  const ctx = layer();
-  const canvas = ctx.canvas;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   canvas.className = 'santa-live';
   canvas.setAttribute('aria-hidden','true');
+  canvas.width = canvas.height = size;
   picture.after(canvas);
   function layout() {
     const w=picture.offsetWidth, h=picture.offsetHeight;
     const side=getComputedStyle(picture).objectFit==='cover' ? Math.max(w,h) : Math.min(w,h);
-    const pixels=Math.min(size, Math.round(side*devicePixelRatio));
-    if(pixels && canvas.width!==pixels) {
-      canvas.width=canvas.height=pixels;
-      ctx.setTransform(pixels/size,0,0,pixels/size,0,0);
-      ctx.imageSmoothingQuality='high';
-    }
     Object.assign(canvas.style,{
       top:picture.offsetTop+'px',left:picture.offsetLeft+(w-side)/2+'px',
       width:side+'px',height:side+'px'
@@ -167,26 +65,17 @@ async function start() {
   layout();
 
   let time=0, previous=0, frame=0, nextBlink=2150;
+  let lastBlink = -1;
   function draw(ms) {
-    const phase=ms%4800;
-    // Two diminishing sweeps around the elbow, keeping the wrist relaxed.
-    const swing = t => .5-.5*Math.cos(2*Math.PI*Math.min(1,Math.max(0,t)));
-    const wave = t => swing((t-80)/835)+.76*swing((t-915)/925);
-    const lift = smooth(0,400,phase)-smooth(1480,2080,phase);
-    const elbow = .088*wave(phase)+.014*lift;
     const elapsed = ms-nextBlink;
     const blink = Math.max(0,Math.min(1,elapsed/78,(226-elapsed)/118));
     if (elapsed>226) nextBlink = ms+2750+Math.random()*2200;
-    ctx.clearRect(0,0,size,size);
-    ctx.drawImage(body,0,0);
-    ctx.save();
-    ctx.clip(opening);
-    ctx.translate(202,930);
-    ctx.rotate(elbow);
-    ctx.translate(-202,-930);
-    ctx.drawImage(arm,0,0);
-    ctx.restore();
-    eyelids(ctx,blink*blink*(3-2*blink));
+    if (blink !== lastBlink) {
+      ctx.clearRect(0,0,size,size);
+      ctx.drawImage(source,0,0);
+      eyelids(ctx,blink*blink*(3-2*blink));
+      lastBlink = blink;
+    }
     canvas.style.transform='rotate('+(.68*Math.sin(ms/780))+'deg)';
   }
   function tick(now) {
